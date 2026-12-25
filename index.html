@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Công ty Cổ phần Hoàng Long Đức Hiếu — Chăm Sóc Xe · Phụ Tùng · Bơm Kim Cao Áp</title>
+  <meta name="description" content="Công ty Cổ phần Hoàng Long Đức Hiếu tại Hạ Long, Quảng Ninh: AUTO Đức Hiếu - Hà Tu (0983.678.282), Phụ tùng Hoàng Sơn - 83 QL18 (0972.219.288), Bơm kim Hoàng Long - 485 Vũ Văn Hiếu (0398.533.566)." />
+  <link rel="icon" type="image/png" href="./assets/logos/hldh-main.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <button type="button" class="brand brand-btn" data-switch-view="overview" aria-label="Công ty Cổ phần Hoàng Long Đức Hiếu - Tổng quan">
+        <div class="logo-plate logo-plate-header">
+          <img src="./assets/logos/hldh-main.png" alt="Logo Công ty Cổ phần Hoàng Long Đức Hiếu" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-sub">CÔNG TY CỔ PHẦN</span>
+          <span class="brand-name">HOÀNG LONG <span class="accent-text">ĐỨC HIẾU</span></span>
+        </div>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Chuyển đổi đơn vị">
+        <button type="button" class="nav-link active" data-switch-view="overview">Tổng quan</button>
+        <button type="button" class="nav-link" data-switch-view="duc-hieu">Đức Hiếu Auto</button>
+        <button type="button" class="nav-link" data-switch-view="hoang-son">Phụ tùng Hoàng Sơn</button>
+        <button type="button" class="nav-link" data-switch-view="hoang-long">Bơm kim Hoàng Long</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Chuyển đổi chế độ Sáng / Tối" title="Đổi giao diện Sáng (Trắng/Đỏ) / Tối (Đen/Line Xanh Dương)">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span class="theme-label" id="themeLabel">Tối</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+      <button type="button" class="mobile-nav-link" data-switch-view="overview">Tổng quan Công ty Cổ phần</button>
+      <button type="button" class="mobile-nav-link" data-switch-view="duc-hieu">1. AUTO Đức Hiếu — Zalo Đức Hữu (0983.678.282)</button>
+      <button type="button" class="mobile-nav-link" data-switch-view="hoang-son">2. Phụ tùng Hoàng Sơn — Zalo Nguyễn Thị Thuyên (0972.219.288)</button>
+      <button type="button" class="mobile-nav-link" data-switch-view="hoang-long">3. Bơm kim Hoàng Long — Zalo (0398.533.566)</button>
+    </div>
+  </header>
+
+  <!-- ================= STICKY QUICK DIVISION SWITCHER BAR ================= -->
+  <div class="division-bar" role="tablist" aria-label="Chọn nhanh công ty con">
+    <div class="container division-bar-inner">
+      <button type="button" class="div-pill active" role="tab" aria-selected="true" data-switch-view="overview">
+        <span class="div-dot dot-main"></span>
+        <span>Tổng quan</span>
+      </button>
+      <button type="button" class="div-pill" role="tab" aria-selected="false" data-switch-view="duc-hieu">
+        <span class="div-dot dot-dh"></span>
+        <span>AUTO Đức Hiếu</span>
+      </button>
+      <button type="button" class="div-pill" role="tab" aria-selected="false" data-switch-view="hoang-son">
+        <span class="div-dot dot-hs"></span>
+        <span>Phụ tùng Hoàng Sơn</span>
+      </button>
+      <button type="button" class="div-pill" role="tab" aria-selected="false" data-switch-view="hoang-long">
+        <span class="div-dot dot-hl"></span>
+        <span>Bơm kim Hoàng Long</span>
+      </button>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================================================================
+         VIEW 0: TỔNG QUAN CÔNG TY CỔ PHẦN HOÀNG LONG ĐỨC HIẾU
+         ================================================================ -->
+    <div class="view-panel active" id="view-overview" data-view-panel="overview">
+      <section class="hero" id="trang-chu">
+        <div class="hero-media">
+          <img src="./assets/hero-car.jpg" alt="Xe ô tô bóng đẹp tại hệ sinh thái Công ty Cổ phần Hoàng Long Đức Hiếu" class="hero-img" />
+          <div class="hero-overlay"></div>
+        </div>
+
+        <div class="container hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            CÔNG TY CỔ PHẦN HOÀNG LONG ĐỨC HIẾU · HỆ SINH THÁI Ô TÔ CHUYÊN SÂU
+          </div>
+
+          <h1 class="hero-title">
+            XE BÓNG ĐẸP
+            <span class="hero-subtitle-line">CHĂM SÓC XE · PHỤ TÙNG · BƠM KIM CAO ÁP</span>
+          </h1>
+
+          <p class="hero-desc">
+            Chọn nhanh đúng mảng dịch vụ bạn cần — bấm vào từng đơn vị bên dưới để mở ngay giao diện riêng, bảng giá và kênh Zalo kỹ thuật phụ trách.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn-primary btn-lg" id="heroPriceBtn">
+              <span>Xem bảng giá</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+            <button type="button" class="btn-glass btn-lg" data-switch-view="hoang-son">
+              <span>Tìm phụ tùng Hoàng Sơn</span>
+            </button>
+            <button type="button" class="btn-glass btn-lg" data-switch-view="hoang-long">
+              <span>Bơm kim Hoàng Long</span>
+            </button>
+          </div>
+
+          <!-- 3 Clickable Subsidiary Cards (Open Instant Tab View!) -->
+          <div class="subsidiary-hub" aria-label="Chọn công ty con">
+            <button type="button" class="sub-card sub-card-dh" data-switch-view="duc-hieu">
+              <div class="logo-plate logo-plate-sm">
+                <img src="./assets/logos/duchieu-auto.png" alt="Logo AUTO Đức Hiếu" />
+              </div>
+              <div class="sub-card-info">
+                <span class="sub-tag">Mảng 01 · Chăm sóc xe</span>
+                <strong>AUTO ĐỨC HIẾU</strong>
+                <small>Rửa xe · Dán film · Zalo Đức Hữu: 0983.678.282</small>
+              </div>
+              <span class="sub-arrow">Mở →</span>
+            </button>
+
+            <button type="button" class="sub-card sub-card-hs" data-switch-view="hoang-son">
+              <div class="logo-plate logo-plate-sm">
+                <img src="./assets/logos/hoangson-parts.png" alt="Logo Phụ tùng ô tô Hoàng Sơn" />
+              </div>
+              <div class="sub-card-info">
+                <span class="sub-tag">Mảng 02 · Phụ tùng ô tô</span>
+                <strong>HOÀNG SƠN AUTO PARTS</strong>
+                <small>Up hàng &amp; tra mã · Zalo Thuyên: 0972.219.288</small>
+              </div>
+              <span class="sub-arrow">Mở →</span>
+            </button>
+
+            <button type="button" class="sub-card sub-card-hl" data-switch-view="hoang-long">
+              <div class="logo-plate logo-plate-sm">
+                <img src="./assets/logos/hoanglong-injector.png" alt="Logo Bơm kim cao áp Hoàng Long" />
+              </div>
+              <div class="sub-card-info">
+                <span class="sub-tag">Mảng 03 · Diesel Common Rail</span>
+                <strong>HOÀNG LONG BƠM KIM</strong>
+                <small>Bơm cao áp &amp; kim phun · Zalo: 0398.533.566</small>
+              </div>
+              <span class="sub-arrow">Mở →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cam kết chất lượng tập đoàn -->
+      <section class="section section-alt" id="cam-ket">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">CAM KẾT TỪ HOÀNG LONG ĐỨC HIẾU</span>
+            <h2 class="section-title">Uy tín tạo niềm tin — Đảm bảo chất lượng trên từng chi tiết</h2>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>Dung dịch, phụ tùng &amp; linh kiện chuẩn</h3>
+              <p>100% hóa chất rửa xe, film cách nhiệt, phụ tùng Hoàng Sơn và linh kiện bơm kim Bosch/Denso/Delphi có nguồn gốc rõ ràng.</p>
+            </div>
+
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <h3>Phụ trách chuyên sâu từng mảng</h3>
+              <p>Mỗi công ty con có đội ngũ kỹ thuật và đầu mối Zalo riêng, xử lý đúng việc — không phải chờ chuyển tiếp vòng vo.</p>
+            </div>
+
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h3>Giá minh bạch theo cỡ xe &amp; mã hàng</h3>
+              <p>Niêm yết rõ giá rửa xe (Sedan/CUV/SUV 100K, MPV/Bán tải 120K), mã phụ tùng và quy trình cân chỉnh bơm kim.</p>
+            </div>
+
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+              <h3>Làm trực tiếp tại xưởng, bảo hành tận tâm</h3>
+              <p>Phục vụ xe ô tô gia đình, xe bán tải, xe khách, xe tải và gara đối tác. Kiểm tra &amp; bảo hành trực tiếp tại xưởng.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Danh bạ 3 Công ty con & Hợp tác doanh nghiệp (B2B) -->
+      <section class="section" id="hop-tac">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">DANH BẠ ZALO, ĐỊA CHỈ XƯỞNG &amp; CHỈ ĐƯỜNG GOOGLE MAPS</span>
+            <h2 class="section-title">Liên hệ đúng bộ phận — Chỉ đường trực tiếp tới 3 xưởng tại Hạ Long, Quảng Ninh</h2>
+          </div>
+
+          <div class="directory-3-grid">
+            <div class="dir-card dir-dh">
+              <div class="dir-head">
+                <div class="logo-plate logo-plate-sm"><img src="./assets/logos/duchieu-auto.png" alt="AUTO Đức Hiếu" /></div>
+                <div>
+                  <span class="dir-badge">Chăm sóc xe hơi</span>
+                  <h3>AUTO Đức Hiếu</h3>
+                </div>
+              </div>
+              <p>Rửa xe ô tô, dán film cách nhiệt / PPF, đánh bóng, phủ Ceramic &amp; đồ chăm sóc xe.</p>
+              <div class="dir-address-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong>Địa chỉ:</strong> Hà Tu, Quảng Ninh, Việt Nam</span>
+              </div>
+              <div class="dir-contact-line">
+                <span>Phụ trách: <strong>Đức Hữu</strong></span>
+                <a href="tel:0983678282" class="dir-phone">0983.678.282</a>
+              </div>
+              <div class="dir-actions">
+                <button type="button" class="btn-primary" data-switch-view="duc-hieu">Vào mục Đức Hiếu</button>
+                <a href="https://zalo.me/0983678282" target="_blank" rel="noopener" class="btn-zalo">Zalo Đức Hữu</a>
+              </div>
+              <a href="https://maps.app.goo.gl/p9tZyxqN9vywQsySA" target="_blank" rel="noopener" class="btn-maps">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span>Chỉ đường Google Maps · AUTO Đức Hiếu</span>
+              </a>
+            </div>
+
+            <div class="dir-card dir-hs">
+              <div class="dir-head">
+                <div class="logo-plate logo-plate-sm"><img src="./assets/logos/hoangson-parts.png" alt="Phụ tùng ô tô Hoàng Sơn" /></div>
+                <div>
+                  <span class="dir-badge hs-badge">Phụ tùng ô tô</span>
+                  <h3>Phụ tùng Hoàng Sơn</h3>
+                </div>
+              </div>
+              <p>Phụ tùng chính hãng &amp; OEM, tra mã theo số khung VIN, kho hàng đăng ảnh &amp; giá trực tiếp.</p>
+              <div class="dir-address-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong>Địa chỉ:</strong> 83 QL18, Hạ Long, Quảng Ninh, Việt Nam</span>
+              </div>
+              <div class="dir-contact-line">
+                <span>Phụ trách: <strong>Nguyễn Thị Thuyên</strong></span>
+                <a href="tel:0972219288" class="dir-phone">0972.219.288</a>
+              </div>
+              <div class="dir-actions">
+                <button type="button" class="btn-hs-primary" data-switch-view="hoang-son">Vào mục Hoàng Sơn</button>
+                <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="btn-zalo">Zalo Thuyên</a>
+              </div>
+              <a href="https://maps.app.goo.gl/rYFxwTaEt34G2ABd7" target="_blank" rel="noopener" class="btn-maps">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span>Chỉ đường Google Maps · Hoàng Sơn</span>
+              </a>
+            </div>
+
+            <div class="dir-card dir-hl">
+              <div class="dir-head">
+                <div class="logo-plate logo-plate-sm"><img src="./assets/logos/hoanglong-injector.png" alt="Bơm kim cao áp Hoàng Long" /></div>
+                <div>
+                  <span class="dir-badge hl-badge">Bơm kim phun điện tử</span>
+                  <h3>Bơm kim Hoàng Long</h3>
+                </div>
+              </div>
+              <p>Cân chỉnh bơm cao áp, kim phun Common Rail Bosch, Denso, Delphi &amp; cấp mã IMA/QR.</p>
+              <div class="dir-address-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span><strong>Địa chỉ:</strong> 485 Vũ Văn Hiếu, Hà Tu, Quảng Ninh, Việt Nam</span>
+              </div>
+              <div class="dir-contact-line">
+                <span>Kỹ thuật Zalo: <strong>Hoàng Long</strong></span>
+                <a href="tel:0398533566" class="dir-phone">0398.533.566</a>
+              </div>
+              <div class="dir-actions">
+                <button type="button" class="btn-hl-primary" data-switch-view="hoang-long">Vào mục Hoàng Long</button>
+                <a href="https://zalo.me/0398533566" target="_blank" rel="noopener" class="btn-zalo">Zalo Hoàng Long</a>
+              </div>
+              <a href="https://maps.app.goo.gl/Vd3aeLxmry7uqzsH6" target="_blank" rel="noopener" class="btn-maps">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span>Chỉ đường Google Maps · Hoàng Long</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="b2b-wide-card">
+            <div class="b2b-wide-left">
+              <div class="b2b-top-logos">
+                <div class="logo-plate logo-plate-xs"><img src="./assets/logos/hldh-main.png" alt="Hoàng Long Đức Hiếu" /></div>
+                <span class="section-eyebrow">HỢP TÁC DOANH NGHIỆP &amp; GARA ĐỐI TÁC (B2B)</span>
+              </div>
+              <h3>Đồng hành cùng đội xe doanh nghiệp, showroom &amp; gara sửa chữa</h3>
+              <p>Cung ứng phụ tùng số lượng lớn (Hoàng Sơn), nhận bảo dưỡng bơm kim gửi tỉnh (Hoàng Long) và chăm sóc đội xe định kỳ (AUTO Đức Hiếu).</p>
+            </div>
+            <div class="b2b-wide-right">
+              <a href="tel:0972219288" class="btn-primary">Gọi hotline đối tác: 0972.219.288</a>
+              <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="btn-zalo">Kết nối Zalo hợp tác</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         VIEW 1: AUTO ĐỨC HIẾU (CHĂM SÓC XE HƠI)
+         ================================================================ -->
+    <div class="view-panel" id="view-duc-hieu" data-view-panel="duc-hieu" hidden>
+      <section class="section division-section" id="duc-hieu-auto">
+        <div class="container">
+          <!-- Back + Division Masthead -->
+          <div class="view-breadcrumb">
+            <button type="button" class="back-chip" data-switch-view="overview">← Về Tổng quan</button>
+            <div class="sub-jump-pills">
+              <a href="#dh-chu-luc" class="jump-pill">Dịch vụ chủ lực</a>
+              <a href="#tra-gia" class="jump-pill active-pill">Tra giá rửa xe</a>
+              <a href="#dich-vu" class="jump-pill">Bảng dịch vụ</a>
+              <a href="#san-pham" class="jump-pill">Sản phẩm tại xưởng</a>
+            </div>
+          </div>
+
+          <div class="division-masthead">
+            <div class="division-brand">
+              <div class="logo-plate logo-plate-md">
+                <img src="./assets/logos/duchieu-auto.png" alt="Logo AUTO Đức Hiếu" />
+              </div>
+              <div>
+                <span class="section-eyebrow">ĐƠN VỊ 01 · CHĂM SÓC XE HƠI ĐỨC HIẾU</span>
+                <h1 class="section-title">AUTO Đức Hiếu — Chăm Sóc Ô Tô Chuyên Nghiệp</h1>
+                <p class="section-desc">Chuyên xe ô tô phổ thông &amp; gia đình trực tiếp tại xưởng: Rửa xe sạch sâu, Dán film cách nhiệt / PPF, Đánh bóng, Phủ Ceramic &amp; đồ chăm sóc xe.</p>
+              </div>
+            </div>
+
+            <!-- Contact Card specifically for AUTO Đức Hiếu: Đức Hữu 0983.678.282 -->
+            <div class="division-contact-box dh-contact-box">
+              <span class="dcb-label">Tư vấn &amp; Đặt lịch AUTO Đức Hiếu</span>
+              <strong class="dcb-name">Zalo: Đức Hữu · 0983.678.282</strong>
+              <span class="dcb-address">📍 Hà Tu, Quảng Ninh, Việt Nam</span>
+              <div class="dcb-actions">
+                <a href="https://zalo.me/0983678282" target="_blank" rel="noopener" class="btn-zalo btn-sm">
+                  <span class="zalo-badge-txt">Zalo</span>
+                  <span>Chat Đức Hữu</span>
+                </a>
+                <a href="tel:0983678282" class="btn-primary btn-sm">Gọi 0983.678.282</a>
+                <a href="https://maps.app.goo.gl/p9tZyxqN9vywQsySA" target="_blank" rel="noopener" class="btn-outline btn-sm">Chỉ đường Maps</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dịch vụ chủ lực -->
+          <div class="featured-grid featured-grid-3" id="dh-chu-luc">
+            <article class="featured-card">
+              <div class="featured-img-wrap">
+                <img src="./assets/service-wash.jpg" alt="Dịch vụ rửa xe bọt tuyết chuyên nghiệp AUTO Đức Hiếu" loading="lazy" />
+                <span class="card-tag">CHỦ LỰC #01</span>
+              </div>
+              <div class="featured-body">
+                <div class="featured-top">
+                  <h3>Rửa Xe Ô Tô Chuyên Nghiệp</h3>
+                  <span class="price-pill" id="featWashPill">Từ 100.000đ</span>
+                </div>
+                <p>Rửa bọt tuyết pH trung tính an toàn sơn, xịt gầm, cọ mâm la-zăng, hút bụi nội thất &amp; lau khô bằng khăn microfiber riêng biệt.</p>
+                <ul class="check-list">
+                  <li>Sedan / CUV / SUV: <strong id="featWashSedan">100.000đ</strong></li>
+                  <li>MPV / Bán tải: <strong id="featWashMpv">120.000đ</strong></li>
+                  <li>Sạch kỹ từng khe cửa, hạn chế xước xoáy</li>
+                </ul>
+                <a href="#tra-gia" class="btn-link">
+                  <span>Tra giá nhanh theo dòng xe</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="featured-card">
+              <div class="featured-img-wrap">
+                <img src="./assets/service-film.jpg" alt="Kỹ thuật viên thi công dán phim bảo vệ sơn PPF và phim cách nhiệt" loading="lazy" />
+                <span class="card-tag">CHỦ LỰC #02</span>
+              </div>
+              <div class="featured-body">
+                <div class="featured-top">
+                  <h3>Dán Film Cách Nhiệt &amp; PPF</h3>
+                  <span class="price-pill">Bảo hành rõ ràng</span>
+                </div>
+                <p>Chống nắng nóng, cản tia UV đến 99%, giảm chói lái xe đêm, bảo vệ bề mặt sơn và giữ không gian mát mẻ riêng tư cho xe gia đình.</p>
+                <ul class="check-list">
+                  <li>Đo thông số cản nhiệt, cản UV bằng máy thực tế</li>
+                  <li>Thi công phòng kín sạch bụi, mép cắt chuẩn xác</li>
+                  <li>Gói phim tiêu chuẩn đến Nano Ceramic &amp; PPF TPU</li>
+                </ul>
+                <a href="#dich-vu" class="btn-link" data-jump-service="film">
+                  <span>Xem chi tiết các gói film &amp; PPF</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="featured-card">
+              <div class="featured-img-wrap">
+                <img src="./assets/service-polish.jpg" alt="Đánh bóng hiệu chỉnh sơn và phủ Ceramic" loading="lazy" />
+                <span class="card-tag">CHỦ LỰC #03</span>
+              </div>
+              <div class="featured-body">
+                <div class="featured-top">
+                  <h3>Đánh Bóng &amp; Phủ Ceramic</h3>
+                  <span class="price-pill">Bóng gương lá sen</span>
+                </div>
+                <p>Xóa xước xoáy, tẩy ố nước và bụi sơn, hiệu chỉnh bề mặt sơn nhiều bước giúp xe bóng sâu bền màu và dễ dàng vệ sinh hàng ngày.</p>
+                <ul class="check-list">
+                  <li>Đánh bóng hiệu chỉnh sơn 3 bước chuẩn Detailing</li>
+                  <li>Phủ Ceramic chống tia UV, mưa axit &amp; bám bẩn</li>
+                  <li>Kiểm tra &amp; bảo dưỡng lớp phủ định kỳ tại xưởng</li>
+                </ul>
+                <a href="#dich-vu" class="btn-link" data-jump-service="ceramic">
+                  <span>Xem bảng giá đánh bóng &amp; Ceramic</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quy trình rửa xe 6 bước chuẩn Detailing -->
+          <div class="process-strip">
+            <div class="process-header">
+              <div>
+                <span class="section-eyebrow">QUY TRÌNH CHUẨN XƯỞNG ĐỨC HIẾU</span>
+                <h3>6 bước rửa xe sạch sâu an toàn bề mặt sơn</h3>
+              </div>
+              <div class="process-gallery-chip">
+                <img src="./assets/service-tint.jpg" alt="Kính xe dán phim cách nhiệt sạch bóng" loading="lazy" />
+                <div>
+                  <strong>Chăm sóc kính &amp; khử mùi cabin</strong>
+                  <span>Tẩy ố kính · Phủ Nano chống mưa · Khử mùi Ozone</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="steps-6-grid">
+              <div class="step-mini">
+                <span class="step-mini-num">01</span>
+                <strong>Xịt gầm &amp; hốc bánh</strong>
+                <p>Rửa trôi bùn đất áp lực cao trước khi chạm tay vào sơn.</p>
+              </div>
+              <div class="step-mini">
+                <span class="step-mini-num">02</span>
+                <strong>Vệ sinh mâm lốp</strong>
+                <p>Dùng cọ mềm &amp; dung dịch riêng cho la-zăng và hốc bánh.</p>
+              </div>
+              <div class="step-mini">
+                <span class="step-mini-num">03</span>
+                <strong>Ủ bọt tuyết pH chuẩn</strong>
+                <p>Làm mềm chất bẩn bám dính mà không ăn mòn lớp bóng sơn.</p>
+              </div>
+              <div class="step-mini">
+                <span class="step-mini-num">04</span>
+                <strong>Rửa 2 xô chống xước</strong>
+                <p>Găng microfiber chia vùng thân trên &amp; thân dưới riêng biệt.</p>
+              </div>
+              <div class="step-mini">
+                <span class="step-mini-num">05</span>
+                <strong>Thổi khô &amp; lau khăn mịn</strong>
+                <p>Thổi kiệt nước khe gương, nẹp cửa, không để đọng vệt ố.</p>
+              </div>
+              <div class="step-mini">
+                <span class="step-mini-num">06</span>
+                <strong>Hút bụi &amp; dưỡng lốp</strong>
+                <p>Hút bụi khoang cabin, dưỡng đen lốp và kiểm tra bàn giao xe.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tra giá rửa xe nhanh -->
+      <section class="section section-alt" id="tra-gia">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">TRA CỨU GIÁ NHANH · AUTO ĐỨC HIẾU</span>
+            <h2 class="section-title">Tra giá dịch vụ rửa xe &amp; chăm sóc theo dòng xe</h2>
+            <p class="section-desc">Chọn dịch vụ và cỡ xe của bạn để xem ngay số tiền cần trả tại xưởng.</p>
+          </div>
+
+          <div class="calculator-shell">
+            <div class="calc-steps">
+              <div class="calc-block">
+                <div class="calc-step-label">
+                  <span class="step-num">01</span>
+                  <span>Chọn dịch vụ chăm sóc xe</span>
+                </div>
+                <div class="service-select-grid" id="calcServiceGroup">
+                  <button type="button" class="select-chip active" data-calc-service="wash">
+                    <span class="chip-title">Rửa xe tiêu chuẩn</span>
+                    <span class="chip-sub">Bọt tuyết · Xịt gầm · Hút bụi · Lau khô</span>
+                  </button>
+                  <button type="button" class="select-chip" data-calc-service="glass">
+                    <span class="chip-title">Tẩy ố kính &amp; Phủ Nano kính lái</span>
+                    <span class="chip-sub">Sạch váng cầu vồng · Chống bám nước mưa</span>
+                  </button>
+                  <button type="button" class="select-chip" data-calc-service="interior">
+                    <span class="chip-title">Vệ sinh nội thất / Khoang máy</span>
+                    <span class="chip-sub">Làm sạch sâu &amp; dưỡng bảo vệ</span>
+                  </button>
+                  <button type="button" class="select-chip" data-calc-service="polish">
+                    <span class="chip-title">Đánh bóng sơn xe</span>
+                    <span class="chip-sub">Xóa xước xoáy · Tăng độ bóng gương</span>
+                  </button>
+                  <button type="button" class="select-chip" data-calc-service="ceramic">
+                    <span class="chip-title">Phủ Ceramic</span>
+                    <span class="chip-sub">Bảo vệ sơn · Hiệu ứng lá sen</span>
+                  </button>
+                  <button type="button" class="select-chip" data-calc-service="film">
+                    <span class="chip-title">Dán Film cách nhiệt / PPF</span>
+                    <span class="chip-sub">Chống nóng · Cản 99% tia UV</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="calc-block">
+                <div class="calc-step-label">
+                  <span class="step-num">02</span>
+                  <span>Chọn dòng xe / cỡ xe của bạn</span>
+                </div>
+                <div class="car-type-grid" id="calcCarGroup">
+                  <button type="button" class="car-btn active" data-car="sedan">
+                    <span class="car-name">Sedan</span>
+                    <span class="car-hint">4–5 chỗ gầm thấp</span>
+                  </button>
+                  <button type="button" class="car-btn" data-car="cuv">
+                    <span class="car-name">CUV</span>
+                    <span class="car-hint">5 chỗ gầm cao nhỏ</span>
+                  </button>
+                  <button type="button" class="car-btn" data-car="suv">
+                    <span class="car-name">SUV</span>
+                    <span class="car-hint">5–7 chỗ gầm cao</span>
+                  </button>
+                  <button type="button" class="car-btn" data-car="mpv">
+                    <span class="car-name">MPV</span>
+                    <span class="car-hint">7 chỗ gia đình</span>
+                  </button>
+                  <button type="button" class="car-btn" data-car="pickup">
+                    <span class="car-name">Bán tải</span>
+                    <span class="car-hint">Pickup thùng sau</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-result-card" id="calcResultCard" aria-live="polite">
+              <div class="result-top">
+                <span class="result-badge" id="resultServiceBadge">Rửa xe tiêu chuẩn</span>
+                <span class="result-car-tag" id="resultCarTag">Dòng xe: Sedan</span>
+              </div>
+
+              <div class="result-price-box">
+                <span class="result-caption">Giá tiền cần trả tại xưởng</span>
+                <div class="result-price" id="resultPrice">100.000đ</div>
+                <span class="result-time" id="resultTime">Thời gian thực hiện: ~30 – 40 phút</span>
+              </div>
+
+              <div class="result-details">
+                <p class="result-details-title">Hạng mục bao gồm:</p>
+                <ul class="result-list" id="resultItems"></ul>
+              </div>
+
+              <div class="result-actions">
+                <a href="https://zalo.me/0983678282" target="_blank" rel="noopener" class="btn-zalo btn-full" id="calcZaloBtn">
+                  <span class="zalo-badge-txt">Zalo</span>
+                  <span>Nhắn Zalo Đức Hữu (0983.678.282)</span>
+                </a>
+                <a href="tel:0983678282" class="btn-outline btn-full">
+                  Gọi Hotline Đức Hữu: 0983.678.282
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bảng dịch vụ phân nhóm -->
+      <section class="section" id="dich-vu">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">BẢNG DỊCH VỤ CHI TIẾT · AUTO ĐỨC HIẾU</span>
+            <h2 class="section-title">Các nhóm dịch vụ chăm sóc ô tô tại xưởng</h2>
+          </div>
+
+          <div class="filter-tabs" id="serviceTabs" role="tablist">
+            <button type="button" class="tab-btn active" data-filter="all">Tất cả dịch vụ</button>
+            <button type="button" class="tab-btn" data-filter="wash">Rửa xe</button>
+            <button type="button" class="tab-btn" data-filter="interior">Nội thất &amp; Khoang máy</button>
+            <button type="button" class="tab-btn" data-filter="polish">Đánh bóng sơn</button>
+            <button type="button" class="tab-btn" data-filter="ceramic">Phủ Ceramic</button>
+            <button type="button" class="tab-btn" data-filter="film">Film cách nhiệt / PPF</button>
+            <button type="button" class="tab-btn" data-filter="glass">Kính &amp; Khử mùi</button>
+            <button type="button" class="tab-btn" data-filter="other">Dịch vụ bổ sung</button>
+          </div>
+
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </section>
+
+      <!-- Sản phẩm chăm sóc xe tại xưởng -->
+      <section class="section section-alt" id="san-pham">
+        <div class="container">
+          <div class="products-banner">
+            <div class="products-banner-text">
+              <span class="section-eyebrow">BÁN TRỰC TIẾP TẠI XƯỞNG ĐỨC HIẾU</span>
+              <h2 class="section-title">Sản phẩm chăm sóc &amp; trang trí xe hơi</h2>
+              <p class="section-desc">Dung dịch, phụ kiện và dụng cụ chăm sóc xe xem mẫu trực tiếp và mua ngay khi ghé xưởng rửa xe.</p>
+              <div class="direct-notice">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Chỉ bán trực tiếp tại xưởng — Kiểm tra tận tay, hỗ trợ lắp đặt tại chỗ</span>
+              </div>
+            </div>
+            <div class="products-banner-media">
+              <img src="./assets/products-care.jpg" alt="Bộ sản phẩm dung dịch, phụ kiện và dụng cụ chăm sóc ô tô" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="filter-tabs" id="productTabs" role="tablist">
+            <button type="button" class="tab-btn active" data-prod-filter="all">Tất cả sản phẩm</button>
+            <button type="button" class="tab-btn" data-prod-filter="dung-dich">Dung dịch</button>
+            <button type="button" class="tab-btn" data-prod-filter="phu-kien">Phụ kiện</button>
+            <button type="button" class="tab-btn" data-prod-filter="dung-cu">Dụng cụ trang trí &amp; chăm sóc</button>
+          </div>
+
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         VIEW 2: PHỤ TÙNG Ô TÔ HOÀNG SƠN (KHO HÀNG)
+         ================================================================ -->
+    <div class="view-panel division-hs" id="view-hoang-son" data-view-panel="hoang-son" hidden>
+      <section class="section division-section" id="phu-tung-hoang-son">
+        <div class="container">
+          <div class="view-breadcrumb">
+            <button type="button" class="back-chip" data-switch-view="overview">← Về Tổng quan</button>
+            <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="jump-pill active-pill">Tra mã phụ tùng qua Zalo</a>
+          </div>
+
+          <div class="division-masthead">
+            <div class="division-brand">
+              <div class="logo-plate logo-plate-md">
+                <img src="./assets/logos/hoangson-parts.png" alt="Logo Phụ tùng ô tô Hoàng Sơn" />
+              </div>
+              <div>
+                <span class="section-eyebrow hs-eyebrow">ĐƠN VỊ 02 · PHỤ TÙNG Ô TÔ HOÀNG SƠN</span>
+                <h1 class="section-title">Phụ Tùng Ô Tô Hoàng Sơn</h1>
+                <p class="section-desc">Kho phụ tùng chính hãng &amp; OEM cho xe phổ thông, gia đình, bán tải và xe tải. Tra cứu trực tiếp theo Ảnh hàng, Tên hàng, Mã hàng và Giá sản phẩm.</p>
+              </div>
+            </div>
+
+            <!-- Contact Card specifically for Phụ tùng ô tô Hoàng Sơn: Nguyễn Thị Thuyên 0972.219.288 -->
+            <div class="division-contact-box hs-contact-box">
+              <span class="dcb-label">Báo giá &amp; Tra mã Phụ tùng Hoàng Sơn</span>
+              <strong class="dcb-name">Zalo: Nguyễn Thị Thuyên · 0972.219.288</strong>
+              <span class="dcb-address">📍 83 QL18, Hạ Long, Quảng Ninh, Việt Nam</span>
+              <div class="dcb-actions">
+                <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="btn-zalo btn-sm">
+                  <span class="zalo-badge-txt">Zalo</span>
+                  <span>Chat Nguyễn Thị Thuyên</span>
+                </a>
+                <a href="tel:0972219288" class="btn-hs-primary btn-sm">Gọi 0972.219.288</a>
+                <a href="https://maps.app.goo.gl/rYFxwTaEt34G2ABd7" target="_blank" rel="noopener" class="btn-outline btn-sm">Chỉ đường Maps</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Showcase Banner -->
+          <div class="hs-showcase-bar">
+            <div class="hs-visual-pair">
+              <div class="hs-visual-card">
+                <img src="./assets/parts-brake.jpg" alt="Đĩa phanh, má phanh và cụm gầm ô tô" loading="lazy" />
+                <span>Hệ thống Phanh &amp; Gầm treo</span>
+              </div>
+              <div class="hs-visual-card">
+                <img src="./assets/parts-filter.jpg" alt="Lọc dầu và phụ tùng động cơ ô tô" loading="lazy" />
+                <span>Động cơ · Lọc dầu · Lọc gió · Bugi</span>
+              </div>
+            </div>
+            <div class="hs-info-panel">
+              <h3>Tra cứu đúng mã phụ tùng — Báo giá nhanh qua Zalo</h3>
+              <p>Tìm nhanh theo <strong>Mã hàng (OEM / Part Code)</strong> bên dưới hoặc gửi ảnh đăng kiểm / số khung <strong>VIN (17 ký tự)</strong> qua Zalo <strong>Nguyễn Thị Thuyên (0972.219.288)</strong> để tra đúng đời xe.</p>
+              <div class="hs-brands-row">
+                <span>Toyota · Hyundai · Kia</span>
+                <span>Mazda · Honda · Ford</span>
+                <span>Mitsubishi · Isuzu</span>
+                <span>Bosch · Denso · Mann</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search & Category Filter -->
+          <div class="parts-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="partsSearchInput" placeholder="Tìm theo tên hàng, mã hàng (VD: 90915, BOSCH, má phanh) hoặc dòng xe..." aria-label="Tìm kiếm phụ tùng Hoàng Sơn" />
+            </div>
+            <div class="filter-tabs parts-tabs" id="partsCategoryTabs" role="tablist">
+              <button type="button" class="tab-btn active" data-part-cat="all">Tất cả phụ tùng</button>
+              <button type="button" class="tab-btn" data-part-cat="dong-co">Động cơ &amp; Lọc</button>
+              <button type="button" class="tab-btn" data-part-cat="phanh-gam">Phanh &amp; Gầm</button>
+              <button type="button" class="tab-btn" data-part-cat="dien-bugi">Điện &amp; Bugi</button>
+              <button type="button" class="tab-btn" data-part-cat="than-vo">Thân vỏ &amp; Đèn</button>
+              <button type="button" class="tab-btn" data-part-cat="may-dau">Phụ tùng máy dầu</button>
+            </div>
+          </div>
+
+          <!-- Parts Catalog Grid -->
+          <div class="parts-grid" id="hoangSonGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         VIEW 3: BƠM KIM PHUN ĐIỆN TỬ HOÀNG LONG
+         ================================================================ -->
+    <div class="view-panel division-hl" id="view-hoang-long" data-view-panel="hoang-long" hidden>
+      <section class="section division-section" id="bom-kim-hoang-long">
+        <div class="container">
+          <div class="view-breadcrumb">
+            <button type="button" class="back-chip" data-switch-view="overview">← Về Tổng quan</button>
+            <div class="sub-jump-pills">
+              <a href="#hl-dich-vu" class="jump-pill">5 Mảng chuyên sâu</a>
+              <a href="#hlSymptomChecker" class="jump-pill active-pill">Chẩn đoán triệu chứng xe dầu</a>
+            </div>
+          </div>
+
+          <div class="division-masthead">
+            <div class="division-brand">
+              <div class="logo-plate logo-plate-md">
+                <img src="./assets/logos/hoanglong-injector.png" alt="Logo Bơm kim cao áp Hoàng Long" />
+              </div>
+              <div>
+                <span class="section-eyebrow hl-eyebrow">ĐƠN VỊ 03 · CHUYÊN GIA DIESEL &amp; COMMON RAIL</span>
+                <h1 class="section-title">Bơm Kim Cao Áp Hoàng Long</h1>
+                <p class="section-desc">Phục hồi, sửa chữa &amp; cân chỉnh chuyên sâu hệ thống phun dầu điện tử Common Rail (Bosch, Denso, Delphi, VDO) và bơm cao áp truyền thống trên băng thử chuẩn hãng.</p>
+              </div>
+            </div>
+
+            <!-- Contact Card specifically for Bơm kim Hoàng Long: 0398.533.566 -->
+            <div class="division-contact-box hl-contact-box">
+              <span class="dcb-label">Kỹ thuật Bơm Kim Phun Điện Tử Hoàng Long</span>
+              <strong class="dcb-name">Zalo Hoàng Long · 0398.533.566</strong>
+              <span class="dcb-address">📍 485 Vũ Văn Hiếu, Hà Tu, Quảng Ninh, Việt Nam</span>
+              <div class="dcb-actions">
+                <a href="https://zalo.me/0398533566" target="_blank" rel="noopener" class="btn-zalo btn-sm">
+                  <span class="zalo-badge-txt">Zalo</span>
+                  <span>Chat Zalo 0398.533.566</span>
+                </a>
+                <a href="tel:0398533566" class="btn-hl-primary btn-sm">Gọi 0398.533.566</a>
+                <a href="https://maps.app.goo.gl/Vd3aeLxmry7uqzsH6" target="_blank" rel="noopener" class="btn-outline btn-sm">Chỉ đường Maps</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical Photography Split -->
+          <div class="hl-hero-split">
+            <div class="hl-photo-card">
+              <img src="./assets/diesel-injector.jpg" alt="Kim phun dầu điện tử Common Rail Bosch" loading="lazy" />
+              <div class="hl-photo-caption">
+                <strong>Kim phun điện tử Common Rail (Solenoid &amp; Piezo)</strong>
+                <span>Đo lưu lượng phun, dầu hồi &amp; cấp mã bù IMA / QR Code chuẩn ECU</span>
+              </div>
+            </div>
+            <div class="hl-photo-card">
+              <img src="./assets/diesel-pump.jpg" alt="Bơm cao áp động cơ Diesel và đường ống áp lực cao" loading="lazy" />
+              <div class="hl-photo-caption">
+                <strong>Bơm cao áp Diesel (CP1 · CP3 · CP4 · HP3 · HP4)</strong>
+                <span>Kiểm tra áp suất thanh Rail 1.600 – 2.500+ Bar, thay van SCV / DRV</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Core Specialty Domains -->
+          <div class="hl-services-grid" id="hl-dich-vu">
+            <article class="hl-card">
+              <span class="hl-num">01</span>
+              <h3>Cân chỉnh &amp; Phục hồi Kim phun điện tử</h3>
+              <p>Xử lý triệt để kim phun bị đái, kẹt ty, lệch lưu lượng hoặc gõ máy trên các hệ thống Bosch, Denso, Delphi, Siemens/VDO (cả Solenoid &amp; Piezo 140V–200V).</p>
+            </article>
+
+            <article class="hl-card">
+              <span class="hl-num">02</span>
+              <h3>Sửa chữa &amp; Đại tu Bơm cao áp</h3>
+              <p>Phục hồi bơm Bosch CP1/CP3/CP4, Denso HP3/HP4, Delphi bị tụt áp, mòn piston, rò rỉ phớt hoặc sinh mạt sắt; thay thế van điều tiết áp suất SCV/DRV chính hãng.</p>
+            </article>
+
+            <article class="hl-card">
+              <span class="hl-num">03</span>
+              <h3>Thử tải Băng test &amp; Cấp mã IMA / QR</h3>
+              <p>Kiểm tra đa chế độ (phun mồi, không tải, bán tải, toàn tải, lượng dầu hồi) trên băng thử điện tử và xuất mã bù lưu lượng IMA/QR mới nạp vào ECU.</p>
+            </article>
+
+            <article class="hl-card">
+              <span class="hl-num">04</span>
+              <h3>Vệ sinh siêu âm &amp; Súc hệ thống dầu</h3>
+              <p>Làm sạch muội than bằng sóng siêu âm phòng sạch; súc rửa bình dầu, vệ sinh thanh Rail, thay lọc dầu tinh để loại bỏ mạt kim loại gây hại kim phun.</p>
+            </article>
+
+            <article class="hl-card">
+              <span class="hl-num">05</span>
+              <h3>Bơm cơ, Kim cơ &amp; Hệ thống EUI / HEUI</h3>
+              <p>Cân chỉnh bơm cao áp cơ, kim phun cơ và kim liên hợp điện tử EUI/HEUI cho xe tải nặng, xe ben, xe đầu kéo, xe khách và máy công trình.</p>
+            </article>
+
+            <article class="hl-card hl-card-vehicles">
+              <span class="hl-num">XE</span>
+              <h3>Các dòng xe máy dầu phục vụ</h3>
+              <ul class="check-list compact-list">
+                <li><strong>Bán tải &amp; SUV gia đình:</strong> Ford Ranger, Everest, Toyota Hilux, Fortuner, Triton, SantaFe, Sorento, Carnival</li>
+                <li><strong>Xe khách 16–45 chỗ:</strong> Ford Transit, Hyundai Solati, County, Universe</li>
+                <li><strong>Xe tải &amp; máy công trình:</strong> Hyundai, Isuzu, Hino, Thaco, Howo, máy xúc/ủi</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Interactive Symptom Checker & 5-Step Lab Process -->
+          <div class="hl-interactive-grid" id="hlSymptomChecker">
+            <div class="hl-symptom-box">
+              <span class="section-eyebrow hl-eyebrow">CHẨN ĐOÁN NHANH TRIỆU CHỨNG XE DẦU</span>
+              <h3>Xe của bạn đang gặp dấu hiệu nào?</h3>
+              <p class="hl-sub">Chọn biểu hiện thực tế để xem nguyên nhân thường gặp và hạng mục kiểm tra tại Hoàng Long:</p>
+
+              <div class="symptom-tabs" id="hlSymptomTabs">
+                <button type="button" class="symptom-btn active" data-symptom="hard-start">Xe khó nổ sáng sớm / Đề dai</button>
+                <button type="button" class="symptom-btn" data-symptom="smoke">Ra nhiều khói đen / Khói trắng</button>
+                <button type="button" class="symptom-btn" data-symptom="knock">Máy rung giật, yếu, gõ kim</button>
+                <button type="button" class="symptom-btn" data-symptom="check-engine">Báo lỗi Check Engine / Tụt áp Rail</button>
+              </div>
+
+              <div class="symptom-result" id="hlSymptomResult" aria-live="polite"></div>
+            </div>
+
+            <div class="hl-process-box">
+              <span class="section-eyebrow hl-eyebrow">QUY TRÌNH PHÒNG SẠCH 5 BƯỚC</span>
+              <h3>Tiêu chuẩn cân chỉnh tại Hoàng Long</h3>
+              <ol class="hl-timeline">
+                <li><strong>1. Quét lỗi điện tử:</strong> Đọc áp suất thanh Rail thực tế &amp; độ lệch phun từng xi-lanh trên xe.</li>
+                <li><strong>2. Tháo &amp; Vệ sinh siêu âm:</strong> Tẩy sạch muội than, cặn bẩn và kiểm tra điện trở cuộn Solenoid/Piezo.</li>
+                <li><strong>3. Đo kiểm trên Băng thử:</strong> Chạy thử ở dải áp suất 1.600 – 2.500+ bar theo Test Plan hãng.</li>
+                <li><strong>4. Thay linh kiện &amp; Căn shim:</strong> Thay đầu béc, ty van, van hồi chính hãng Bosch/Denso/Delphi và hiệu chỉnh khe hở.</li>
+                <li><strong>5. Cấp mã IMA/QR &amp; Nghiệm thu:</strong> Nạp mã mới vào ECU, chạy thử tải đảm bảo máy êm, hết khói, tiết kiệm dầu.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>CÔNG TY CỔ PHẦN <span class="accent-text">HOÀNG LONG ĐỨC HIẾU</span> · HẠ LONG, QUẢNG NINH</strong>
+        <span>AUTO Đức Hiếu (Hà Tu · 0983.678.282) · Hoàng Sơn (83 QL18 · 0972.219.288) · Hoàng Long (485 Vũ Văn Hiếu · 0398.533.566)</span>
+      </div>
+      <div class="footer-meta">
+        <span>Giờ làm việc: 07:30 – 19:00 hàng ngày</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= DYNAMIC FLOATING QUICK CONTACT (AUTO-SWITCHES PER DIVISION) ================= -->
+  <div class="floating-contact" id="floatingContact" aria-label="Kênh liên hệ nhanh theo mục đang xem">
+    <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="fab-btn fab-zalo" id="fabZaloLink">
+      <span class="fab-zalo-icon">Zalo</span>
+      <span class="fab-label" id="fabZaloLabel">Zalo Thuyên</span>
+    </a>
+    <a href="tel:0972219288" class="fab-btn fab-call" id="fabCallLink">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+      <span class="fab-label" id="fabCallLabel">Gọi 0972.219.288</span>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./supabase-config.js"></script>
+  <script src="./store.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
