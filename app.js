@@ -401,10 +401,13 @@
     hoangSonGrid.innerHTML = filtered
       .map((part) => {
         const statusClass = part.status === "Đặt hàng 1-2 ngày" || part.status === "Sắp hết" ? "low" : "";
+        const safeImg = /^(https?:\/\/|\.\/assets\/|assets\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(String(part.image || "").trim())
+          ? String(part.image).trim()
+          : "./assets/parts-brake.jpg";
         return `
         <article class="part-card">
           <div class="part-img-wrap">
-            <img src="${escapeHTML(part.image || "./assets/parts-brake.jpg")}" alt="${escapeHTML(part.name)}" width="900" height="600" loading="lazy" decoding="async" onerror="this.src='./assets/parts-brake.jpg'" />
+            <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(part.name)}" width="900" height="600" loading="lazy" decoding="async" onerror="this.src='./assets/parts-brake.jpg'" />
             <span class="stock-badge ${statusClass}">${escapeHTML(part.status || "Sẵn hàng")}</span>
           </div>
           <div class="part-body">
