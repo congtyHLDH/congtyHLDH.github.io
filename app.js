@@ -250,7 +250,10 @@
     if (service && car) {
       const p = Number(service.prices?.[selectedCalcCar]) || 0;
       const priceText = p <= 0 ? "Báo giá trực tiếp" : service.id === "wash" ? formatCurrency(p) : `Từ ${formatCurrency(p)}`;
-      const msg = `Chào AUTO Đức Hiếu (Đức Hữu), mình muốn đặt lịch ${service.name} cho xe ${car.label} (${priceText}).`;
+      const plate = document.getElementById("calcPlateInput")?.value.trim() || "";
+      const slot = document.getElementById("calcTimeSlot")?.value || "";
+      const extras = [plate ? `Biển số/Xe: ${plate}` : "", slot ? `Khung giờ: ${slot}` : ""].filter(Boolean).join(" · ");
+      const msg = `Chào AUTO Đức Hiếu (Đức Hữu), mình muốn đặt lịch ${service.name} cho xe ${car.label} (${priceText})${extras ? ` — ${extras}` : ""}.`;
       navigator.clipboard?.writeText(msg).catch(() => {});
       showToast("Đã copy nội dung đặt lịch & mở Zalo Đức Hữu (0983.678.282)");
     }
@@ -378,6 +381,7 @@
   const hoangSonGrid = document.getElementById("hoangSonGrid");
   const partsSearchInput = document.getElementById("partsSearchInput");
   const partsCategoryTabs = document.getElementById("partsCategoryTabs");
+  let highlightedPartCode = "";
 
   function renderHoangSonParts() {
     if (!hoangSonGrid) return;
@@ -401,11 +405,12 @@
     hoangSonGrid.innerHTML = filtered
       .map((part) => {
         const statusClass = part.status === "Đặt hàng 1-2 ngày" || part.status === "Sắp hết" ? "low" : "";
+        const isHighlighted = highlightedPartCode && part.code.toLowerCase() === highlightedPartCode.toLowerCase();
         const safeImg = /^(https?:\/\/|\.\/assets\/|assets\/|data:image\/(png|jpeg|jpg|webp|gif);base64,)/i.test(String(part.image || "").trim())
           ? String(part.image).trim()
           : "./assets/parts-brake.jpg";
         return `
-        <article class="part-card">
+        <article class="part-card ${isHighlighted ? "part-highlight" : ""}" data-part-code-card="${escapeHTML(part.code)}">
           <div class="part-img-wrap">
             <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(part.name)}" width="900" height="600" loading="lazy" decoding="async" onerror="this.src='./assets/parts-brake.jpg'" />
             <span class="stock-badge ${statusClass}">${escapeHTML(part.status || "Sẵn hàng")}</span>
@@ -413,7 +418,13 @@
           <div class="part-body">
             <div class="part-code-row">
               <span class="part-code">MÃ: ${escapeHTML(part.code)}</span>
-              <button type="button" class="copy-code-btn" data-copy-code="${escapeHTML(part.code)}" title="Sao chép mã phụ tùng">Copy mã</button>
+              <div class="part-code-actions">
+                <button type="button" class="copy-code-btn" data-copy-code="${escapeHTML(part.code)}" title="Sao chép mã phụ tùng">Copy mã</button>
+                <button type="button" class="copy-code-btn share-part-btn" data-share-part="${escapeHTML(part.code)}" title="Sao chép link sản phẩm này để gửi Zalo">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+                  <span>Link</span>
+                </button>
+              </div>
             </div>
             <h3 class="part-title">${escapeHTML(part.name)}</h3>
             <p class="part-compat">${escapeHTML(part.compat || PART_CAT_NAMES[part.category] || "Liên hệ kiểm tra tương thích theo VIN")}</p>
@@ -453,6 +464,16 @@
       return;
     }
 
+    const shareBtn = e.target.closest("[data-share-part]");
+    if (shareBtn) {
+      const code = shareBtn.dataset.sharePart;
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const shareUrl = `${base}?part=${encodeURIComponent(code)}#phu-tung-hoang-son`;
+      navigator.clipboard?.writeText(shareUrl).catch(() => {});
+      showToast(`Đã copy link chia sẻ mã ${code} — gửi trực tiếp qua Zalo!`);
+      return;
+    }
+
     const askBtn = e.target.closest("[data-ask-part]");
     if (askBtn) {
       const code = askBtn.dataset.askPart;
@@ -477,14 +498,36 @@
       <h4>${escapeHTML(info.title)}</h4>
       <p><strong>Nguyên nhân phổ biến:</strong> ${escapeHTML(info.cause)}</p>
       <p><strong>Xử lý tại Hoàng Long:</strong> ${escapeHTML(info.action)}</p>
+      <div class="hl-booking-row">
+        <input type="text" id="hlPlateInput" placeholder="Dòng xe / Biển số (VD: Ford Ranger 14C-088.99)" aria-label="Dòng xe hoặc biển số máy dầu" maxlength="48" />
+        <select id="hlTimeSlot" aria-label="Khung giờ mang xe tới Hoàng Long">
+          <option value="">Khung giờ tới xưởng...</option>
+          <option value="Hôm nay - Sáng">Hôm nay · Sáng</option>
+          <option value="Hôm nay - Chiều">Hôm nay · Chiều</option>
+          <option value="Ngày mai - Sáng">Ngày mai · Sáng</option>
+          <option value="Ngày mai - Chiều">Ngày mai · Chiều</option>
+        </select>
+      </div>
       <div class="contact-btn-row">
         <a href="tel:0398533566" class="btn-hl-primary">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>Hoàng Long: 0398.533.566</span>
         </a>
-        <a href="https://zalo.me/0398533566" target="_blank" rel="noopener" class="btn-zalo">Zalo 0398.533.566</a>
+        <a href="https://zalo.me/0398533566" target="_blank" rel="noopener" class="btn-zalo" data-hl-zalo="1">Đặt lịch Zalo 0398.533.566</a>
       </div>`;
   }
+
+  hlSymptomResult?.addEventListener("click", (e) => {
+    const zaloBtn = e.target.closest("[data-hl-zalo]");
+    if (!zaloBtn) return;
+    const info = DIESEL_SYMPTOMS[activeSymptom];
+    const plate = document.getElementById("hlPlateInput")?.value.trim() || "";
+    const slot = document.getElementById("hlTimeSlot")?.value || "";
+    const extras = [plate ? `Xe/Biển số: ${plate}` : "", slot ? `Khung giờ: ${slot}` : ""].filter(Boolean).join(" · ");
+    const msg = `Chào Bơm kim Hoàng Long, xe mình có dấu hiệu "${info?.title || "lỗi bơm kim"}"${extras ? ` (${extras})` : ""} — cần tư vấn kiểm tra tại 485 Vũ Văn Hiếu.`;
+    navigator.clipboard?.writeText(msg).catch(() => {});
+    showToast("Đã copy thông tin kiểm tra & mở Zalo Hoàng Long (0398.533.566)");
+  });
 
   hlSymptomTabs?.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-symptom]");
@@ -759,15 +802,38 @@
     renderHoangSonParts();
   }
 
+  function applyPartDeepLink() {
+    const partParam = new URLSearchParams(window.location.search).get("part");
+    if (!partParam) return false;
+    highlightedPartCode = partParam.trim();
+    partSearchQuery = highlightedPartCode;
+    activePartCat = "all";
+    if (partsSearchInput) partsSearchInput.value = highlightedPartCode;
+    partsCategoryTabs?.querySelectorAll(".tab-btn").forEach((el) => {
+      const isAll = el.dataset.partCat === "all";
+      el.classList.toggle("active", isAll);
+      el.setAttribute("aria-selected", isAll ? "true" : "false");
+    });
+    renderHoangSonParts();
+    switchView("hoang-son", { skipHash: true, scrollTargetId: "hoangSonGrid" });
+    return true;
+  }
+
   renderAllCatalogs();
   renderSymptomResult();
-  syncViewFromHash();
+  if (!applyPartDeepLink()) {
+    syncViewFromHash();
+  }
 
   // Live re-render when admin.html updates anything locally or on cloud
   Store.onUpdate(() => renderAllCatalogs());
 
   // Pull from Supabase Cloud if configured
-  Store.syncFromCloud({ includeTransactions: false }).catch(() => {
-    // Gracefully stay on local cached/default catalogs if offline
-  });
+  Store.syncFromCloud({ includeTransactions: false })
+    .then(() => {
+      if (highlightedPartCode) renderHoangSonParts();
+    })
+    .catch(() => {
+      // Gracefully stay on local cached/default catalogs if offline
+    });
 })();

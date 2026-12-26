@@ -5,9 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Công ty Cổ phần Hoàng Long Đức Hiếu — Chăm Sóc Xe · Phụ Tùng · Bơm Kim Cao Áp</title>
   <meta name="description" content="Công ty Cổ phần Hoàng Long Đức Hiếu tại Hạ Long, Quảng Ninh: AUTO Đức Hiếu - Hà Tu (0983.678.282), Phụ tùng Hoàng Sơn - 83 QL18 (0972.219.288), Bơm kim Hoàng Long - 485 Vũ Văn Hiếu (0398.533.566)." />
+  <meta name="theme-color" content="#0a192f" />
+  <link rel="canonical" href="https://congtyhldh.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Công ty Cổ phần Hoàng Long Đức Hiếu" />
+  <meta property="og:title" content="Công ty Cổ phần Hoàng Long Đức Hiếu — Chăm Sóc Xe · Phụ Tùng · Bơm Kim Cao Áp" />
+  <meta property="og:description" content="Hệ sinh thái 3 trong 1 tại Hạ Long, Quảng Ninh: AUTO Đức Hiếu (Rửa xe · Film · Ceramic), Phụ tùng Hoàng Sơn (83 QL18), Bơm kim cao áp Hoàng Long (485 Vũ Văn Hiếu)." />
+  <meta property="og:url" content="https://congtyhldh.github.io/" />
+  <meta property="og:image" content="https://congtyhldh.github.io/assets/og-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Công ty Cổ phần Hoàng Long Đức Hiếu — Hạ Long, Quảng Ninh" />
+  <meta name="twitter:description" content="Chăm sóc xe hơi AUTO Đức Hiếu · Phụ tùng Hoàng Sơn · Bơm kim cao áp Hoàng Long." />
+  <meta name="twitter:image" content="https://congtyhldh.github.io/assets/og-banner.jpg" />
   <link rel="icon" type="image/png" href="./assets/logos/hldh-main.png" />
+  <link rel="apple-touch-icon" href="./assets/logos/hldh-main.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="./assets/fonts/fonts.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Công ty Cổ phần Hoàng Long Đức Hiếu",
+    "url": "https://congtyhldh.github.io/",
+    "logo": "https://congtyhldh.github.io/assets/logos/hldh-main.png",
+    "image": "https://congtyhldh.github.io/assets/og-banner.jpg",
+    "telephone": "+84972219288",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "83 QL18",
+      "addressLocality": "Hạ Long",
+      "addressRegion": "Quảng Ninh",
+      "addressCountry": "VN"
+    },
+    "department": [
+      {
+        "@type": "AutoRepair",
+        "name": "AUTO Đức Hiếu — Chăm sóc xe hơi",
+        "telephone": "+84983678282",
+        "hasMap": "https://maps.app.goo.gl/p9tZyxqN9vywQsySA",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Hà Tu",
+          "addressLocality": "Hạ Long",
+          "addressRegion": "Quảng Ninh",
+          "addressCountry": "VN"
+        }
+      },
+      {
+        "@type": "AutoPartsStore",
+        "name": "Phụ tùng Ô tô Hoàng Sơn",
+        "telephone": "+84972219288",
+        "hasMap": "https://maps.app.goo.gl/rYFxwTaEt34G2ABd7",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "83 QL18",
+          "addressLocality": "Hạ Long",
+          "addressRegion": "Quảng Ninh",
+          "addressCountry": "VN"
+        }
+      },
+      {
+        "@type": "AutoRepair",
+        "name": "Bơm Kim Cao Áp Hoàng Long",
+        "telephone": "+84398533566",
+        "hasMap": "https://maps.app.goo.gl/Vd3aeLxmry7uqzsH6",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "485 Vũ Văn Hiếu, Hà Tu",
+          "addressLocality": "Hạ Long",
+          "addressRegion": "Quảng Ninh",
+          "addressCountry": "VN"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- ================= TOP GLOBAL SEARCH BAR ================= -->
@@ -572,6 +648,20 @@
               <div class="result-details">
                 <p class="result-details-title">Hạng mục bao gồm:</p>
                 <ul class="result-list" id="resultItems"></ul>
+              </div>
+
+              <div class="calc-booking-strip">
+                <p class="result-details-title">Đặt lịch nhanh tại xưởng (tùy chọn):</p>
+                <div class="calc-booking-grid">
+                  <input type="text" id="calcPlateInput" placeholder="Biển số / Tên xe (VD: 14A-123.45)" aria-label="Biển số hoặc tên xe" maxlength="40" />
+                  <select id="calcTimeSlot" aria-label="Chọn khung giờ dự kiến">
+                    <option value="">Khung giờ dự kiến...</option>
+                    <option value="Hôm nay - Sáng (8h–11h30)">Hôm nay · Sáng (8h–11h30)</option>
+                    <option value="Hôm nay - Chiều (13h30–17h30)">Hôm nay · Chiều (13h30–17h30)</option>
+                    <option value="Ngày mai - Sáng (8h–11h30)">Ngày mai · Sáng (8h–11h30)</option>
+                    <option value="Ngày mai - Chiều (13h30–17h30)">Ngày mai · Chiều (13h30–17h30)</option>
+                  </select>
+                </div>
               </div>
 
               <div class="result-actions">
