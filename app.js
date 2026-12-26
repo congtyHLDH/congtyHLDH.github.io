@@ -85,6 +85,7 @@
 
     updateFloatingContact(target);
     mobileNavDrawer?.classList.remove("open");
+    mobileMenuBtn?.setAttribute("aria-expanded", "false");
 
     if (!options.skipHash) {
       const hash = DIVISION_CONTACTS[target]?.hash;
@@ -148,7 +149,33 @@
     showToast(next === "dark" ? "Đã bật Dark Mode (Nền Đen – Line Xanh Dương)" : "Đã bật Light Mode (Nền Trắng – Nhấn Đỏ)");
   });
 
-  mobileMenuBtn?.addEventListener("click", () => mobileNavDrawer?.classList.toggle("open"));
+  function closeMobileDrawer() {
+    mobileNavDrawer?.classList.remove("open");
+    mobileMenuBtn?.setAttribute("aria-expanded", "false");
+  }
+
+  mobileMenuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = mobileNavDrawer?.classList.toggle("open");
+    mobileMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileNavDrawer?.classList.contains("open")) {
+      closeMobileDrawer();
+      mobileMenuBtn?.focus();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      mobileNavDrawer?.classList.contains("open") &&
+      !mobileNavDrawer.contains(e.target) &&
+      !mobileMenuBtn?.contains(e.target)
+    ) {
+      closeMobileDrawer();
+    }
+  });
 
   // ================= AUTO ĐỨC HIẾU: DYNAMIC CALCULATOR & SERVICES =================
   const calcServiceGroup = document.getElementById("calcServiceGroup");
@@ -233,7 +260,9 @@
 
   function updateServiceTabsUI() {
     serviceTabs?.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.filter === activeServiceFilter);
+      const active = btn.dataset.filter === activeServiceFilter;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
     });
   }
 
@@ -326,7 +355,11 @@
     const btn = e.target.closest("[data-prod-filter]");
     if (!btn) return;
     activeCareFilter = btn.dataset.prodFilter;
-    productTabs.querySelectorAll(".tab-btn").forEach((el) => el.classList.toggle("active", el === btn));
+    productTabs.querySelectorAll(".tab-btn").forEach((el) => {
+      const active = el === btn;
+      el.classList.toggle("active", active);
+      el.setAttribute("aria-selected", active ? "true" : "false");
+    });
     renderCareProducts();
   });
 
@@ -360,7 +393,7 @@
         return `
         <article class="part-card">
           <div class="part-img-wrap">
-            <img src="${escapeHTML(part.image || "./assets/parts-brake.jpg")}" alt="${escapeHTML(part.name)}" loading="lazy" onerror="this.src='./assets/parts-brake.jpg'" />
+            <img src="${escapeHTML(part.image || "./assets/parts-brake.jpg")}" alt="${escapeHTML(part.name)}" width="900" height="600" loading="lazy" decoding="async" onerror="this.src='./assets/parts-brake.jpg'" />
             <span class="stock-badge ${statusClass}">${escapeHTML(part.status || "Sẵn hàng")}</span>
           </div>
           <div class="part-body">
@@ -389,7 +422,11 @@
     const btn = e.target.closest("[data-part-cat]");
     if (!btn) return;
     activePartCat = btn.dataset.partCat;
-    partsCategoryTabs.querySelectorAll(".tab-btn").forEach((el) => el.classList.toggle("active", el === btn));
+    partsCategoryTabs.querySelectorAll(".tab-btn").forEach((el) => {
+      const active = el === btn;
+      el.classList.toggle("active", active);
+      el.setAttribute("aria-selected", active ? "true" : "false");
+    });
     renderHoangSonParts();
   });
 
