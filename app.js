@@ -35,6 +35,14 @@
       .replace(/'/g, "&#39;");
   }
 
+  function normalizeText(str) {
+    return String(str ?? "")
+      .toLowerCase()
+      .replace(/đ/g, "d")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
   let toastTimer = null;
   function showToast(message) {
     const toastEl = document.getElementById("toast");
@@ -109,10 +117,6 @@
     if (switcher) {
       switchView(switcher.dataset.switchView);
     }
-  });
-
-  document.getElementById("heroPriceBtn")?.addEventListener("click", () => {
-    switchView("duc-hieu", { scrollTargetId: "tra-gia" });
   });
 
   function syncViewFromHash() {
@@ -489,6 +493,247 @@
     if (sedanEl) sedanEl.textContent = formatCurrency(sedan);
     if (mpvEl) mpvEl.textContent = formatCurrency(mpv);
   }
+
+  // ================= TOP GLOBAL SITE SEARCH =================
+  const globalSearchInput = document.getElementById("globalSearchInput");
+  const globalSearchClear = document.getElementById("globalSearchClear");
+  const globalSearchResults = document.getElementById("globalSearchResults");
+  let currentGlobalItems = [];
+
+  function buildGlobalSearchIndex() {
+    const items = [
+      {
+        badge: "Đơn vị",
+        title: "AUTO Đức Hiếu — Chăm sóc xe hơi",
+        sub: "Rửa xe, dán film cách nhiệt / PPF, đánh bóng, phủ Ceramic · Hà Tu, Quảng Ninh · Zalo Đức Hữu 0983.678.282",
+        meta: "Mở mục",
+        keywords: "cham soc xe rua xe film ppf ceramic danh bong duc hieu duc huu 0983678282 ha tu google maps",
+        action: () => switchView("duc-hieu"),
+      },
+      {
+        badge: "Đơn vị",
+        title: "Phụ tùng Ô tô Hoàng Sơn",
+        sub: "Tra mã phụ tùng chính hãng & OEM theo số VIN · 83 QL18, Hạ Long · Zalo Thuyên 0972.219.288",
+        meta: "Mở mục",
+        keywords: "phu tung hoang son tra ma vin 83 ql18 ha long nguyen thi thuyen 0972219288 google maps",
+        action: () => switchView("hoang-son"),
+      },
+      {
+        badge: "Đơn vị",
+        title: "Bơm Kim Cao Áp Hoàng Long",
+        sub: "Cân chỉnh kim phun điện tử & bơm cao áp Common Rail · 485 Vũ Văn Hiếu · Zalo 0398.533.566",
+        meta: "Mở mục",
+        keywords: "bom kim cao ap phun dien tu common rail diesel bosch denso delphi hoang long 485 vu van hieu ha tu 0398533566",
+        action: () => switchView("hoang-long"),
+      },
+      {
+        badge: "Tổng quan",
+        title: "Hợp tác doanh nghiệp (B2B) & Địa chỉ Google Maps 3 xưởng",
+        sub: "Danh bạ Zalo, chỉ đường 3 cơ sở tại Hạ Long và hotline đối tác 0972.219.288",
+        meta: "Xem danh bạ",
+        keywords: "hop tac doanh nghiep b2b gara showroom dia chi chi duong google maps lien he hotline zalo cam ket",
+        action: () => switchView("overview", { scrollTargetId: "hop-tac" }),
+      },
+    ];
+
+    Object.entries(CAR_TYPES).forEach(([carKey, info]) => {
+      items.push({
+        badge: "Tra giá rửa xe",
+        title: `Giá rửa xe ${info.label} (${info.desc})`,
+        sub: "AUTO Đức Hiếu · Bọt tuyết, xịt gầm, hút bụi, lau khô",
+        meta: formatCurrency(info.washPrice),
+        keywords: `gia rua xe ${info.label} ${info.desc} ${info.washPrice}`,
+        action: () => {
+          selectedCalcService = "wash";
+          selectedCalcCar = carKey;
+          renderCalculatorServiceChips();
+          calcCarGroup?.querySelectorAll(".car-btn").forEach((el) => el.classList.toggle("active", el.dataset.car === carKey));
+          renderCalculator();
+          switchView("duc-hieu", { scrollTargetId: "tra-gia" });
+        },
+      });
+    });
+
+    Store.getServices().forEach((svc) => {
+      const basePrice = Number(svc.prices?.sedan) || 0;
+      items.push({
+        badge: "Dịch vụ Đức Hiếu",
+        title: svc.name,
+        sub: `${svc.categoryLabel}${svc.shortDesc ? ` · ${svc.shortDesc}` : ""}`,
+        meta: basePrice > 0 ? `Từ ${formatCurrency(basePrice)}` : "Báo giá",
+        keywords: `${svc.name} ${svc.categoryLabel} ${svc.shortDesc} ${(svc.items || []).join(" ")}`,
+        action: () => {
+          selectedCalcService = svc.id;
+          renderCalculatorServiceChips();
+          renderCalculator();
+          switchView("duc-hieu", { scrollTargetId: "tra-gia" });
+        },
+      });
+    });
+
+    Store.getCareProducts().forEach((prod) => {
+      items.push({
+        badge: CARE_CAT_NAMES[prod.category] || "Đồ chăm sóc xe",
+        title: prod.name,
+        sub: prod.desc || "Bán trực tiếp tại xưởng AUTO Đức Hiếu",
+        meta: formatCurrency(prod.price),
+        keywords: `${prod.name} ${prod.desc || ""} ${CARE_CAT_NAMES[prod.category] || ""} do cham soc duc hieu`,
+        action: () => {
+          activeCareFilter = "all";
+          productTabs?.querySelectorAll(".tab-btn").forEach((el) => {
+            const isAll = el.dataset.prodFilter === "all";
+            el.classList.toggle("active", isAll);
+            el.setAttribute("aria-selected", isAll ? "true" : "false");
+          });
+          renderCareProducts();
+          switchView("duc-hieu", { scrollTargetId: "san-pham" });
+        },
+      });
+    });
+
+    Store.getParts().forEach((part) => {
+      items.push({
+        badge: `Mã ${part.code}`,
+        title: part.name,
+        sub: `${part.compat || PART_CAT_NAMES[part.category] || "Phụ tùng Hoàng Sơn"} · ${part.status || "Sẵn hàng"}`,
+        meta: formatPartPrice(part.price),
+        keywords: `${part.code} ${part.name} ${part.compat || ""} ${PART_CAT_NAMES[part.category] || ""} phu tung hoang son`,
+        action: () => {
+          activePartCat = "all";
+          partSearchQuery = part.code;
+          if (partsSearchInput) partsSearchInput.value = part.code;
+          partsCategoryTabs?.querySelectorAll(".tab-btn").forEach((el) => {
+            const isAll = el.dataset.partCat === "all";
+            el.classList.toggle("active", isAll);
+            el.setAttribute("aria-selected", isAll ? "true" : "false");
+          });
+          renderHoangSonParts();
+          switchView("hoang-son", { scrollTargetId: "phu-tung-hoang-son" });
+        },
+      });
+    });
+
+    const hlSpecialties = [
+      { title: "Cân chỉnh & Phục hồi Kim phun điện tử", desc: "Bosch, Denso, Delphi, VDO (Solenoid & Piezo)" },
+      { title: "Sửa chữa & Đại tu Bơm cao áp CP1/CP3/CP4/HP3/HP4", desc: "Thay van điều áp SCV/DRV chính hãng" },
+      { title: "Thử tải Băng test & Cấp mã IMA / QR", desc: "Xuất mã bù lưu lượng chuẩn ECU" },
+      { title: "Vệ sinh siêu âm & Súc hệ thống dầu Common Rail", desc: "Loại bỏ muội than và mạt kim loại thanh Rail" },
+      { title: "Bơm cơ, Kim cơ & Hệ thống EUI / HEUI", desc: "Xe tải nặng, xe ben, xe khách, máy công trình" },
+    ];
+    hlSpecialties.forEach((sp) => {
+      items.push({
+        badge: "Bơm kim Hoàng Long",
+        title: sp.title,
+        sub: sp.desc,
+        meta: "Xem chi tiết",
+        keywords: `${sp.title} ${sp.desc} bom kim hoang long common rail`,
+        action: () => switchView("hoang-long", { scrollTargetId: "hl-dich-vu" }),
+      });
+    });
+
+    Object.entries(DIESEL_SYMPTOMS).forEach(([symKey, info]) => {
+      items.push({
+        badge: "Chẩn đoán xe dầu",
+        title: info.title,
+        sub: info.cause,
+        meta: "Chẩn đoán",
+        keywords: `${info.title} ${info.cause} ${info.action} trieu chung xe dau common rail`,
+        action: () => {
+          activeSymptom = symKey;
+          hlSymptomTabs?.querySelectorAll(".symptom-btn").forEach((el) => el.classList.toggle("active", el.dataset.symptom === symKey));
+          renderSymptomResult();
+          switchView("hoang-long", { scrollTargetId: "hlSymptomChecker" });
+        },
+      });
+    });
+
+    return items;
+  }
+
+  function closeGlobalSearch() {
+    if (globalSearchResults) globalSearchResults.hidden = true;
+  }
+
+  function renderGlobalSearch(rawQuery) {
+    if (!globalSearchResults) return;
+    const q = normalizeText(rawQuery).trim();
+    if (globalSearchClear) globalSearchClear.hidden = q.length === 0;
+    if (!q) {
+      closeGlobalSearch();
+      return;
+    }
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const index = buildGlobalSearchIndex();
+    const matches = index
+      .filter((entry) => {
+        const hay = normalizeText(`${entry.badge} ${entry.title} ${entry.sub} ${entry.meta} ${entry.keywords}`);
+        return terms.every((t) => hay.includes(t));
+      })
+      .slice(0, 10);
+
+    currentGlobalItems = matches;
+    if (matches.length === 0) {
+      globalSearchResults.innerHTML = `<div class="gs-empty">Không tìm thấy nội dung khớp "${escapeHTML(rawQuery)}". Thử từ khóa khác hoặc gọi Zalo <strong>0972.219.288</strong>.</div>`;
+    } else {
+      globalSearchResults.innerHTML = matches
+        .map(
+          (item, i) => `
+          <button type="button" class="gs-item" role="option" data-gs-idx="${i}">
+            <div class="gs-item-main">
+              <div class="gs-item-top">
+                <span class="gs-badge">${escapeHTML(item.badge)}</span>
+                <span class="gs-title">${escapeHTML(item.title)}</span>
+              </div>
+              <span class="gs-sub">${escapeHTML(item.sub)}</span>
+            </div>
+            <span class="gs-meta">${escapeHTML(item.meta)}</span>
+          </button>`
+        )
+        .join("");
+    }
+    globalSearchResults.hidden = false;
+  }
+
+  globalSearchInput?.addEventListener("input", (e) => renderGlobalSearch(e.target.value));
+  globalSearchInput?.addEventListener("focus", (e) => {
+    if (e.target.value.trim()) renderGlobalSearch(e.target.value);
+  });
+  globalSearchInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeGlobalSearch();
+      globalSearchInput.blur();
+    } else if (e.key === "Enter" && currentGlobalItems.length > 0 && !globalSearchResults.hidden) {
+      e.preventDefault();
+      currentGlobalItems[0].action();
+      closeGlobalSearch();
+    }
+  });
+
+  globalSearchClear?.addEventListener("click", () => {
+    if (globalSearchInput) {
+      globalSearchInput.value = "";
+      globalSearchInput.focus();
+    }
+    closeGlobalSearch();
+    if (globalSearchClear) globalSearchClear.hidden = true;
+  });
+
+  globalSearchResults?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-gs-idx]");
+    if (!btn) return;
+    const item = currentGlobalItems[Number(btn.dataset.gsIdx)];
+    if (item) {
+      item.action();
+      closeGlobalSearch();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".top-search-wrap")) {
+      closeGlobalSearch();
+    }
+  });
 
   // ================= RENDER ALL & LIVE SYNC =================
   function renderAllCatalogs() {

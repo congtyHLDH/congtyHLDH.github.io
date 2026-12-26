@@ -12,6 +12,21 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- ================= TOP GLOBAL SEARCH BAR ================= -->
+  <div class="top-search-strip" role="search" aria-label="Tìm kiếm toàn trang web">
+    <div class="container top-search-wrap">
+      <div class="global-search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="globalSearchInput" placeholder="Tìm nhanh dịch vụ, giá rửa xe, phụ tùng, mã hàng, bơm kim..." aria-label="Tìm kiếm tất cả nội dung trên trang web" autocomplete="off" />
+        <button type="button" class="global-search-clear" id="globalSearchClear" aria-label="Xóa từ khóa tìm kiếm" hidden>✕</button>
+      </div>
+      <div class="global-search-results" id="globalSearchResults" role="listbox" aria-label="Kết quả tìm kiếm" hidden></div>
+    </div>
+  </div>
+
   <!-- ================= STICKY HEADER ================= -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -91,47 +106,23 @@
          ================================================================ -->
     <div class="view-panel active" id="view-overview" data-view-panel="overview">
       <section class="hero" id="trang-chu">
-        <div class="hero-media">
-          <img src="./assets/hero-car.jpg" alt="Xe ô tô bóng đẹp tại hệ sinh thái Công ty Cổ phần Hoàng Long Đức Hiếu" class="hero-img" width="1200" height="675" fetchpriority="high" decoding="sync" />
-          <div class="hero-overlay"></div>
-        </div>
-
         <div class="container hero-content">
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            CÔNG TY CỔ PHẦN HOÀNG LONG ĐỨC HIẾU · HỆ SINH THÁI Ô TÔ CHUYÊN SÂU
+          <h1 class="sr-only">Công ty Cổ phần Hoàng Long Đức Hiếu — Uy tín - Chất lượng - Tận tâm</h1>
+
+          <!-- Minimalist Company Logo Thumbnail -->
+          <div class="hero-thumb-card">
+            <div class="hero-logo-stage">
+              <img src="./assets/logos/hldh-hero.png" alt="Logo Công ty Cổ phần Hoàng Long Đức Hiếu" class="hero-logo-img" width="600" height="366" fetchpriority="high" decoding="sync" />
+            </div>
+            <div class="hero-divider" aria-hidden="true"></div>
+            <p class="hero-motto">UY TÍN - CHẤT LƯỢNG - TẬN TÂM</p>
           </div>
 
-          <h1 class="hero-title">
-            XE BÓNG ĐẸP
-            <span class="hero-subtitle-line">CHĂM SÓC XE · PHỤ TÙNG · BƠM KIM CAO ÁP</span>
-          </h1>
-
-          <p class="hero-desc">
-            Chọn nhanh đúng mảng dịch vụ bạn cần — bấm vào từng đơn vị bên dưới để mở ngay giao diện riêng, bảng giá và kênh Zalo kỹ thuật phụ trách.
-          </p>
-
-          <div class="hero-cta-group">
-            <button type="button" class="btn-primary btn-lg" id="heroPriceBtn">
-              <span>Xem bảng giá</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
-            </button>
-            <button type="button" class="btn-glass btn-lg" data-switch-view="hoang-son">
-              <span>Tìm phụ tùng Hoàng Sơn</span>
-            </button>
-            <button type="button" class="btn-glass btn-lg" data-switch-view="hoang-long">
-              <span>Bơm kim Hoàng Long</span>
-            </button>
-          </div>
-
-          <!-- 3 Clickable Subsidiary Cards (Open Instant Tab View!) -->
+          <!-- 3 Clickable Subsidiary Cards Directly Below Thumbnail -->
           <div class="subsidiary-hub" aria-label="Chọn công ty con">
             <button type="button" class="sub-card sub-card-dh" data-switch-view="duc-hieu">
               <div class="logo-plate logo-plate-sm">
-                <img src="./assets/logos/duchieu-auto.png" alt="Logo AUTO Đức Hiếu" />
+                <img src="./assets/logos/duchieu-auto.png" alt="Logo AUTO Đức Hiếu" width="256" height="154" />
               </div>
               <div class="sub-card-info">
                 <span class="sub-tag">Mảng 01 · Chăm sóc xe</span>
@@ -143,7 +134,7 @@
 
             <button type="button" class="sub-card sub-card-hs" data-switch-view="hoang-son">
               <div class="logo-plate logo-plate-sm">
-                <img src="./assets/logos/hoangson-parts.png" alt="Logo Phụ tùng ô tô Hoàng Sơn" />
+                <img src="./assets/logos/hoangson-parts.png" alt="Logo Phụ tùng ô tô Hoàng Sơn" width="249" height="256" />
               </div>
               <div class="sub-card-info">
                 <span class="sub-tag">Mảng 02 · Phụ tùng ô tô</span>
@@ -155,7 +146,7 @@
 
             <button type="button" class="sub-card sub-card-hl" data-switch-view="hoang-long">
               <div class="logo-plate logo-plate-sm">
-                <img src="./assets/logos/hoanglong-injector.png" alt="Logo Bơm kim cao áp Hoàng Long" />
+                <img src="./assets/logos/hoanglong-injector.png" alt="Logo Bơm kim cao áp Hoàng Long" width="241" height="256" />
               </div>
               <div class="sub-card-info">
                 <span class="sub-tag">Mảng 03 · Diesel Common Rail</span>
