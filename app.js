@@ -53,9 +53,37 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   }
 
-  // ================= INSTANT VIEW SWITCHER =================
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+  // ================= INSTANT VIEW SWITCHER & HERO SERVICES REVEAL =================
+  const heroViewServicesBtn = document.getElementById("heroViewServicesBtn");
+  const closeSubsidiaryRevealBtn = document.getElementById("closeSubsidiaryRevealBtn");
+  const subsidiaryRevealSection = document.getElementById("chon-cong-ty");
+
+  function setSubsidiaryReveal(open, shouldScroll = false) {
+    if (!subsidiaryRevealSection) return;
+    subsidiaryRevealSection.hidden = !open;
+    if (heroViewServicesBtn) {
+      heroViewServicesBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (open && shouldScroll) {
+      requestAnimationFrame(() => {
+        subsidiaryRevealSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
+  heroViewServicesBtn?.addEventListener("click", () => {
+    const isCurrentlyHidden = subsidiaryRevealSection?.hidden;
+    if (isCurrentlyHidden) {
+      setSubsidiaryReveal(true, true);
+    } else {
+      subsidiaryRevealSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  closeSubsidiaryRevealBtn?.addEventListener("click", () => {
+    setSubsidiaryReveal(false, false);
+    heroViewServicesBtn?.focus();
+  });
 
   function updateFloatingContact(viewKey) {
     const contact = DIVISION_CONTACTS[viewKey] || DIVISION_CONTACTS.overview;
@@ -63,11 +91,15 @@
     const fabZaloLabel = document.getElementById("fabZaloLabel");
     const fabCallLink = document.getElementById("fabCallLink");
     const fabCallLabel = document.getElementById("fabCallLabel");
+    const hdrCallLink = document.getElementById("hdrCallLink");
+    const hdrCallLabel = document.getElementById("hdrCallLabel");
 
     if (fabZaloLink) fabZaloLink.href = `https://zalo.me/${contact.phone}`;
     if (fabZaloLabel) fabZaloLabel.textContent = contact.zaloLabel;
     if (fabCallLink) fabCallLink.href = `tel:${contact.phone}`;
     if (fabCallLabel) fabCallLabel.textContent = contact.callLabel;
+    if (hdrCallLink) hdrCallLink.href = `tel:${contact.phone}`;
+    if (hdrCallLabel) hdrCallLabel.textContent = contact.displayPhone || contact.callLabel.replace(/^Gọi\s+/, "");
   }
 
   function switchView(viewKey, options = {}) {
@@ -82,7 +114,7 @@
     });
 
     document.querySelectorAll("[data-switch-view]").forEach((el) => {
-      if (el.classList.contains("nav-link") || el.classList.contains("div-pill")) {
+      if (el.classList.contains("top-nav-tab") || el.classList.contains("nav-link") || el.classList.contains("div-pill")) {
         const isMatch = el.dataset.switchView === target;
         el.classList.toggle("active", isMatch);
         if (el.hasAttribute("aria-selected")) {
@@ -92,8 +124,6 @@
     });
 
     updateFloatingContact(target);
-    mobileNavDrawer?.classList.remove("open");
-    mobileMenuBtn?.setAttribute("aria-expanded", "false");
 
     if (!options.skipHash) {
       const hash = DIVISION_CONTACTS[target]?.hash;
@@ -150,35 +180,7 @@
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     Store.setTheme(next);
     applyTheme(next);
-    showToast(next === "dark" ? "Đã bật Dark Mode (Nền Đen – Line Xanh Dương)" : "Đã bật Light Mode (Nền Trắng – Nhấn Đỏ)");
-  });
-
-  function closeMobileDrawer() {
-    mobileNavDrawer?.classList.remove("open");
-    mobileMenuBtn?.setAttribute("aria-expanded", "false");
-  }
-
-  mobileMenuBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const isOpen = mobileNavDrawer?.classList.toggle("open");
-    mobileMenuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && mobileNavDrawer?.classList.contains("open")) {
-      closeMobileDrawer();
-      mobileMenuBtn?.focus();
-    }
-  });
-
-  document.addEventListener("click", (e) => {
-    if (
-      mobileNavDrawer?.classList.contains("open") &&
-      !mobileNavDrawer.contains(e.target) &&
-      !mobileMenuBtn?.contains(e.target)
-    ) {
-      closeMobileDrawer();
-    }
+    showToast(next === "dark" ? "Đã bật chế độ Tối (Midnight Navy – Gold)" : "Đã bật chế độ Sáng (Porcelain Navy – Gold)");
   });
 
   // ================= AUTO ĐỨC HIẾU: DYNAMIC CALCULATOR & SERVICES =================
@@ -285,11 +287,11 @@
           .map(
             (svc) => `
           <article class="service-card">
+            <h3>${escapeHTML(svc.name)}</h3>
             <div class="service-card-head">
               <span class="service-cat-badge">${escapeHTML(svc.categoryLabel)}</span>
               <span class="result-time">${escapeHTML(svc.time)}</span>
             </div>
-            <h3>${escapeHTML(svc.name)}</h3>
             <p>${escapeHTML(svc.shortDesc)}</p>
             <div class="price-tiers">
               ${(svc.tiers && svc.tiers.length > 0

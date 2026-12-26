@@ -6,9 +6,7 @@
   <title>Công ty Cổ phần Hoàng Long Đức Hiếu — Chăm Sóc Xe · Phụ Tùng · Bơm Kim Cao Áp</title>
   <meta name="description" content="Công ty Cổ phần Hoàng Long Đức Hiếu tại Hạ Long, Quảng Ninh: AUTO Đức Hiếu - Hà Tu (0983.678.282), Phụ tùng Hoàng Sơn - 83 QL18 (0972.219.288), Bơm kim Hoàng Long - 485 Vũ Văn Hiếu (0398.533.566)." />
   <link rel="icon" type="image/png" href="./assets/logos/hldh-main.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -20,35 +18,33 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input type="search" id="globalSearchInput" placeholder="Tìm nhanh dịch vụ, giá rửa xe, phụ tùng, mã hàng, bơm kim..." aria-label="Tìm kiếm tất cả nội dung trên trang web" autocomplete="off" />
-        <button type="button" class="global-search-clear" id="globalSearchClear" aria-label="Xóa từ khóa tìm kiếm" hidden>✕</button>
+        <input type="search" id="globalSearchInput" placeholder="Tìm dịch vụ, giá rửa xe, mã phụ tùng..." aria-label="Tìm kiếm tất cả nội dung trên trang web" autocomplete="off" />
+        <button type="button" class="global-search-clear" id="globalSearchClear" aria-label="Xóa từ khóa tìm kiếm" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
       </div>
       <div class="global-search-results" id="globalSearchResults" role="listbox" aria-label="Kết quả tìm kiếm" hidden></div>
     </div>
   </div>
 
-  <!-- ================= STICKY HEADER ================= -->
+  <!-- ================= STICKY TEXT-ONLY SUBSIDIARY TOP BAR ================= -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <button type="button" class="brand brand-btn" data-switch-view="overview" aria-label="Công ty Cổ phần Hoàng Long Đức Hiếu - Tổng quan">
-        <div class="logo-plate logo-plate-header">
-          <img src="./assets/logos/hldh-main.png" alt="Logo Công ty Cổ phần Hoàng Long Đức Hiếu" width="256" height="155" />
-        </div>
-        <div class="brand-text">
-          <span class="brand-sub">CÔNG TY CỔ PHẦN</span>
-          <span class="brand-name">HOÀNG LONG <span class="accent-text">ĐỨC HIẾU</span></span>
-        </div>
-      </button>
-
-      <nav class="main-nav" id="mainNav" aria-label="Chuyển đổi đơn vị">
-        <button type="button" class="nav-link active" data-switch-view="overview">Tổng quan</button>
-        <button type="button" class="nav-link" data-switch-view="duc-hieu">Đức Hiếu Auto</button>
-        <button type="button" class="nav-link" data-switch-view="hoang-son">Phụ tùng Hoàng Sơn</button>
-        <button type="button" class="nav-link" data-switch-view="hoang-long">Bơm kim Hoàng Long</button>
+      <nav class="top-nav-scroll" id="mainNav" role="tablist" aria-label="Chọn đơn vị trực thuộc (chỉ tên công ty)">
+        <button type="button" class="top-nav-tab active" role="tab" aria-selected="true" data-switch-view="overview">Tổng quan</button>
+        <button type="button" class="top-nav-tab" role="tab" aria-selected="false" data-switch-view="duc-hieu">AUTO Đức Hiếu</button>
+        <button type="button" class="top-nav-tab" role="tab" aria-selected="false" data-switch-view="hoang-son">Phụ tùng Hoàng Sơn</button>
+        <button type="button" class="top-nav-tab" role="tab" aria-selected="false" data-switch-view="hoang-long">Bơm kim Hoàng Long</button>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Chuyển đổi chế độ Sáng / Tối" title="Đổi giao diện Sáng (Trắng/Đỏ) / Tối (Đen/Line Xanh Dương)">
+        <a href="tel:0972219288" class="icon-btn header-call-btn" id="hdrCallLink" title="Gọi nhanh phụ trách mảng đang xem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span id="hdrCallLabel">0972.219.288</span>
+        </a>
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Chuyển đổi chế độ Sáng / Tối" title="Đổi giao diện Sáng / Tối">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -58,47 +54,9 @@
           </svg>
           <span class="theme-label" id="themeLabel">Tối</span>
         </button>
-
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileNavDrawer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
       </div>
     </div>
-
-    <!-- Mobile Drawer -->
-    <div class="mobile-nav-drawer" id="mobileNavDrawer">
-      <button type="button" class="mobile-nav-link" data-switch-view="overview">Tổng quan Công ty Cổ phần</button>
-      <button type="button" class="mobile-nav-link" data-switch-view="duc-hieu">1. AUTO Đức Hiếu — Zalo Đức Hữu (0983.678.282)</button>
-      <button type="button" class="mobile-nav-link" data-switch-view="hoang-son">2. Phụ tùng Hoàng Sơn — Zalo Nguyễn Thị Thuyên (0972.219.288)</button>
-      <button type="button" class="mobile-nav-link" data-switch-view="hoang-long">3. Bơm kim Hoàng Long — Zalo (0398.533.566)</button>
-    </div>
   </header>
-
-  <!-- ================= STICKY QUICK DIVISION SWITCHER BAR ================= -->
-  <div class="division-bar" role="tablist" aria-label="Chọn nhanh công ty con">
-    <div class="container division-bar-inner">
-      <button type="button" class="div-pill active" role="tab" aria-selected="true" data-switch-view="overview">
-        <span class="div-dot dot-main"></span>
-        <span>Tổng quan</span>
-      </button>
-      <button type="button" class="div-pill" role="tab" aria-selected="false" data-switch-view="duc-hieu">
-        <span class="div-dot dot-dh"></span>
-        <span>AUTO Đức Hiếu</span>
-      </button>
-      <button type="button" class="div-pill" role="tab" aria-selected="false" data-switch-view="hoang-son">
-        <span class="div-dot dot-hs"></span>
-        <span>Phụ tùng Hoàng Sơn</span>
-      </button>
-      <button type="button" class="div-pill" role="tab" aria-selected="false" data-switch-view="hoang-long">
-        <span class="div-dot dot-hl"></span>
-        <span>Bơm kim Hoàng Long</span>
-      </button>
-    </div>
-  </div>
 
   <main>
     <!-- ================================================================
@@ -106,30 +64,56 @@
          ================================================================ -->
     <div class="view-panel active" id="view-overview" data-view-panel="overview">
       <section class="hero" id="trang-chu">
-        <div class="container hero-content">
-          <h1 class="sr-only">Công ty Cổ phần Hoàng Long Đức Hiếu — Uy tín - Chất lượng - Tận tâm</h1>
-
-          <!-- Minimalist Company Logo Thumbnail -->
-          <div class="hero-thumb-card">
+        <div class="container hero-grid">
+          <div class="hero-copy-col">
             <div class="hero-logo-stage">
-              <img src="./assets/logos/hldh-hero.png" alt="Logo Công ty Cổ phần Hoàng Long Đức Hiếu" class="hero-logo-img" width="600" height="366" fetchpriority="high" decoding="sync" />
+              <img src="./assets/logos/hldh-hero.png" alt="Logo Công ty Cổ phần Hoàng Long Đức Hiếu" class="hero-logo-img hero-logo-light" width="600" height="365" fetchpriority="high" decoding="sync" />
+              <img src="./assets/logos/hldh-hero-dark.png" alt="Logo Công ty Cổ phần Hoàng Long Đức Hiếu" class="hero-logo-img hero-logo-dark" width="600" height="365" fetchpriority="high" decoding="sync" />
             </div>
-            <div class="hero-divider" aria-hidden="true"></div>
-            <p class="hero-motto">UY TÍN - CHẤT LƯỢNG - TẬN TÂM</p>
+            <div class="hero-gold-rule" aria-hidden="true"></div>
+            <h1 class="hero-headline">
+              <span>PHỤ TÙNG</span>
+              <span>CHĂM SÓC XE HƠI</span>
+              <span>KIM PHUN ĐIỆN TỬ</span>
+            </h1>
+            <button type="button" class="hero-cta-btn" id="heroViewServicesBtn" aria-expanded="false" aria-controls="chon-cong-ty">XEM DỊCH VỤ</button>
           </div>
 
-          <!-- 3 Clickable Subsidiary Cards Directly Below Thumbnail -->
+          <div class="hero-fleet-col">
+            <picture class="hero-fleet-picture hero-fleet-light">
+              <source media="(max-width: 760px)" srcset="./assets/hero-fleet-mobile-light.jpg" />
+              <img src="./assets/hero-fleet-light.jpg" alt="Đội hình xe phục vụ tại Hoàng Long Đức Hiếu: bán tải, xe tải, sedan và mini SUV" class="hero-fleet-img" width="1140" height="795" fetchpriority="high" decoding="sync" />
+            </picture>
+            <picture class="hero-fleet-picture hero-fleet-dark">
+              <source media="(max-width: 760px)" srcset="./assets/hero-fleet-mobile-dark.jpg" />
+              <img src="./assets/hero-fleet-dark.jpg" alt="Đội hình xe phục vụ tại Hoàng Long Đức Hiếu: bán tải, xe tải, sedan và mini SUV" class="hero-fleet-img" width="1140" height="795" fetchpriority="high" decoding="sync" />
+            </picture>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Công ty con (chỉ hiện sau khi bấm nút XEM DỊCH VỤ) -->
+      <section class="section subsidiary-reveal" id="chon-cong-ty" hidden aria-live="polite">
+        <div class="container">
+          <div class="subsidiary-reveal-head">
+            <div>
+              <h2 class="section-title">Chọn đơn vị trực thuộc Hoàng Long Đức Hiếu</h2>
+              <p class="section-desc">Chạm trực tiếp vào công ty con bạn cần để mở bảng giá dịch vụ, kho phụ tùng hoặc xưởng bơm kim.</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="closeSubsidiaryRevealBtn">Thu gọn</button>
+          </div>
+
           <div class="subsidiary-hub" aria-label="Chọn công ty con">
             <button type="button" class="sub-card sub-card-dh" data-switch-view="duc-hieu">
               <div class="logo-plate logo-plate-sm">
                 <img src="./assets/logos/duchieu-auto.png" alt="Logo AUTO Đức Hiếu" width="256" height="154" />
               </div>
               <div class="sub-card-info">
-                <span class="sub-tag">Mảng 01 · Chăm sóc xe</span>
                 <strong>AUTO ĐỨC HIẾU</strong>
-                <small>Rửa xe · Dán film · Zalo Đức Hữu: 0983.678.282</small>
+                <span class="sub-tag">Chăm sóc xe hơi · Rửa xe · Dán Film</span>
+                <small>Hà Tu · Zalo Đức Hữu: 0983.678.282</small>
               </div>
-              <span class="sub-arrow">Mở →</span>
+              <span class="sub-arrow">Mở <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             </button>
 
             <button type="button" class="sub-card sub-card-hs" data-switch-view="hoang-son">
@@ -137,11 +121,11 @@
                 <img src="./assets/logos/hoangson-parts.png" alt="Logo Phụ tùng ô tô Hoàng Sơn" width="249" height="256" />
               </div>
               <div class="sub-card-info">
-                <span class="sub-tag">Mảng 02 · Phụ tùng ô tô</span>
-                <strong>HOÀNG SƠN AUTO PARTS</strong>
-                <small>Up hàng &amp; tra mã · Zalo Thuyên: 0972.219.288</small>
+                <strong>PHỤ TÙNG HOÀNG SƠN</strong>
+                <span class="sub-tag">Kho phụ tùng chính hãng &amp; OEM</span>
+                <small>83 QL18 · Zalo Thuyên: 0972.219.288</small>
               </div>
-              <span class="sub-arrow">Mở →</span>
+              <span class="sub-arrow">Mở <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             </button>
 
             <button type="button" class="sub-card sub-card-hl" data-switch-view="hoang-long">
@@ -149,11 +133,11 @@
                 <img src="./assets/logos/hoanglong-injector.png" alt="Logo Bơm kim cao áp Hoàng Long" width="241" height="256" />
               </div>
               <div class="sub-card-info">
-                <span class="sub-tag">Mảng 03 · Diesel Common Rail</span>
-                <strong>HOÀNG LONG BƠM KIM</strong>
-                <small>Bơm cao áp &amp; kim phun · Zalo: 0398.533.566</small>
+                <strong>BƠM KIM HOÀNG LONG</strong>
+                <span class="sub-tag">Kim phun điện tử &amp; Bơm cao áp</span>
+                <small>485 Vũ Văn Hiếu · Zalo: 0398.533.566</small>
               </div>
-              <span class="sub-arrow">Mở →</span>
+              <span class="sub-arrow">Mở <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             </button>
           </div>
         </div>
@@ -204,7 +188,7 @@
                 </div>
                 <h3>Làm trực tiếp tại xưởng, bảo hành tận tâm</h3>
               </div>
-              <p>Phục vụ xe ô tô gia đình, xe bán tải, xe khách, xe tải và gara đối tác. Kiểm tra &amp; bảo hành trực tiếp tại xưởng.</p>
+              <p>Phục vụ xe ô tô gia đình, xe bán tải, xe khách, xe tải và gara đối tác. Kiểm tra &amp; bảo hành trực tiếp tại&nbsp;xưởng.</p>
             </div>
           </div>
         </div>
@@ -222,8 +206,8 @@
               <div class="dir-head">
                 <div class="logo-plate logo-plate-sm"><img src="./assets/logos/duchieu-auto.png" alt="AUTO Đức Hiếu" /></div>
                 <div>
-                  <span class="dir-badge">Chăm sóc xe hơi</span>
                   <h3>AUTO Đức Hiếu</h3>
+                  <span class="dir-badge">Chăm sóc xe hơi</span>
                 </div>
               </div>
               <p>Rửa xe ô tô, dán film cách nhiệt / PPF, đánh bóng, phủ Ceramic &amp; đồ chăm sóc xe.</p>
@@ -249,8 +233,8 @@
               <div class="dir-head">
                 <div class="logo-plate logo-plate-sm"><img src="./assets/logos/hoangson-parts.png" alt="Phụ tùng ô tô Hoàng Sơn" /></div>
                 <div>
-                  <span class="dir-badge hs-badge">Phụ tùng ô tô</span>
                   <h3>Phụ tùng Hoàng Sơn</h3>
+                  <span class="dir-badge hs-badge">Phụ tùng ô tô</span>
                 </div>
               </div>
               <p>Phụ tùng chính hãng &amp; OEM, tra mã theo số khung VIN, kho hàng đăng ảnh &amp; giá trực tiếp.</p>
@@ -276,8 +260,8 @@
               <div class="dir-head">
                 <div class="logo-plate logo-plate-sm"><img src="./assets/logos/hoanglong-injector.png" alt="Bơm kim cao áp Hoàng Long" /></div>
                 <div>
-                  <span class="dir-badge hl-badge">Bơm kim phun điện tử</span>
                   <h3>Bơm kim Hoàng Long</h3>
+                  <span class="dir-badge hl-badge">Bơm kim phun điện tử</span>
                 </div>
               </div>
               <p>Cân chỉnh bơm cao áp, kim phun Common Rail Bosch, Denso, Delphi &amp; cấp mã IMA/QR.</p>
@@ -302,12 +286,15 @@
 
           <div class="b2b-wide-card">
             <div class="b2b-wide-left">
-              <div class="b2b-top-logos">
-                <div class="logo-plate logo-plate-xs"><img src="./assets/logos/hldh-main.png" alt="Hoàng Long Đức Hiếu" width="256" height="155" decoding="async" /></div>
-                <span class="b2b-badge">Hợp tác doanh nghiệp &amp; gara (B2B)</span>
-              </div>
               <h3>Đồng hành cùng đội xe doanh nghiệp, showroom &amp; gara sửa chữa</h3>
               <p>Cung ứng phụ tùng số lượng lớn (Hoàng Sơn), nhận bảo dưỡng bơm kim gửi tỉnh (Hoàng Long) và chăm sóc đội xe định kỳ (AUTO Đức Hiếu).</p>
+              <div class="b2b-top-logos">
+                <div class="logo-plate logo-plate-xs">
+                  <img src="./assets/logos/hldh-main.png" alt="Hoàng Long Đức Hiếu" class="b2b-logo-light" width="256" height="156" decoding="async" />
+                  <img src="./assets/logos/hldh-main-dark.png" alt="Hoàng Long Đức Hiếu" class="b2b-logo-dark" width="256" height="156" decoding="async" />
+                </div>
+                <span class="b2b-badge">Hợp tác doanh nghiệp &amp; gara (B2B)</span>
+              </div>
             </div>
             <div class="b2b-wide-right">
               <a href="tel:0972219288" class="btn-primary">Gọi hotline đối tác: 0972.219.288</a>
@@ -326,7 +313,7 @@
         <div class="container">
           <!-- Back + Division Masthead -->
           <div class="view-breadcrumb">
-            <button type="button" class="back-chip" data-switch-view="overview">← Về Tổng quan</button>
+            <button type="button" class="back-chip" data-switch-view="overview"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Về Tổng quan</span></button>
             <div class="sub-jump-pills">
               <a href="#dh-chu-luc" class="jump-pill">Dịch vụ chủ lực</a>
               <a href="#tra-gia" class="jump-pill active-pill">Tra giá rửa xe</a>
@@ -647,7 +634,7 @@
       <section class="section division-section" id="phu-tung-hoang-son">
         <div class="container">
           <div class="view-breadcrumb">
-            <button type="button" class="back-chip" data-switch-view="overview">← Về Tổng quan</button>
+            <button type="button" class="back-chip" data-switch-view="overview"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Về Tổng quan</span></button>
             <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="jump-pill active-pill">Tra mã phụ tùng qua Zalo</a>
           </div>
 
@@ -706,7 +693,7 @@
           <div class="parts-toolbar">
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="partsSearchInput" placeholder="Tìm theo tên hàng, mã hàng (VD: 90915, BOSCH, má phanh) hoặc dòng xe..." aria-label="Tìm kiếm phụ tùng Hoàng Sơn" />
+              <input type="search" id="partsSearchInput" placeholder="Tìm theo tên hàng, mã hàng (VD: BOSCH, DENSO, HS-BRK, má phanh) hoặc dòng xe..." aria-label="Tìm kiếm phụ tùng Hoàng Sơn" />
             </div>
             <div class="filter-tabs parts-tabs" id="partsCategoryTabs" role="tablist" aria-label="Lọc nhóm phụ tùng">
               <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-part-cat="all">Tất cả phụ tùng</button>
@@ -731,7 +718,7 @@
       <section class="section division-section" id="bom-kim-hoang-long">
         <div class="container">
           <div class="view-breadcrumb">
-            <button type="button" class="back-chip" data-switch-view="overview">← Về Tổng quan</button>
+            <button type="button" class="back-chip" data-switch-view="overview"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Về Tổng quan</span></button>
             <div class="sub-jump-pills">
               <a href="#hl-dich-vu" class="jump-pill">5 Mảng chuyên sâu</a>
               <a href="#hlSymptomChecker" class="jump-pill active-pill">Chẩn đoán triệu chứng xe dầu</a>
@@ -783,41 +770,41 @@
             </div>
           </div>
 
-          <!-- 5 Core Specialty Domains -->
+          <!-- Mảng chuyên sâu bơm kim cao áp -->
           <div class="hl-services-grid" id="hl-dich-vu">
             <article class="hl-card">
-              <span class="hl-num">01</span>
               <h3>Cân chỉnh &amp; Phục hồi Kim phun điện tử</h3>
+              <span class="hl-num">Common Rail · Solenoid &amp; Piezo</span>
               <p>Xử lý triệt để kim phun bị đái, kẹt ty, lệch lưu lượng hoặc gõ máy trên các hệ thống Bosch, Denso, Delphi, Siemens/VDO (cả Solenoid &amp; Piezo 140V–200V).</p>
             </article>
 
             <article class="hl-card">
-              <span class="hl-num">02</span>
               <h3>Sửa chữa &amp; Đại tu Bơm cao áp</h3>
+              <span class="hl-num">CP1 · CP3 · CP4 · HP3 · HP4</span>
               <p>Phục hồi bơm Bosch CP1/CP3/CP4, Denso HP3/HP4, Delphi bị tụt áp, mòn piston, rò rỉ phớt hoặc sinh mạt sắt; thay thế van điều tiết áp suất SCV/DRV chính hãng.</p>
             </article>
 
             <article class="hl-card">
-              <span class="hl-num">03</span>
               <h3>Thử tải Băng test &amp; Cấp mã IMA / QR</h3>
+              <span class="hl-num">Hiệu chuẩn ECU chuẩn hãng</span>
               <p>Kiểm tra đa chế độ (phun mồi, không tải, bán tải, toàn tải, lượng dầu hồi) trên băng thử điện tử và xuất mã bù lưu lượng IMA/QR mới nạp vào ECU.</p>
             </article>
 
             <article class="hl-card">
-              <span class="hl-num">04</span>
               <h3>Vệ sinh siêu âm &amp; Súc hệ thống dầu</h3>
+              <span class="hl-num">Siêu âm phòng sạch</span>
               <p>Làm sạch muội than bằng sóng siêu âm phòng sạch; súc rửa bình dầu, vệ sinh thanh Rail, thay lọc dầu tinh để loại bỏ mạt kim loại gây hại kim phun.</p>
             </article>
 
             <article class="hl-card">
-              <span class="hl-num">05</span>
               <h3>Bơm cơ, Kim cơ &amp; Hệ thống EUI / HEUI</h3>
+              <span class="hl-num">Xe tải · Xe ben · Máy công trình</span>
               <p>Cân chỉnh bơm cao áp cơ, kim phun cơ và kim liên hợp điện tử EUI/HEUI cho xe tải nặng, xe ben, xe đầu kéo, xe khách và máy công trình.</p>
             </article>
 
             <article class="hl-card hl-card-vehicles">
-              <span class="hl-num">XE</span>
               <h3>Các dòng xe máy dầu phục vụ</h3>
+              <span class="hl-num">Gia đình · Xe khách · Tải nặng</span>
               <ul class="check-list compact-list">
                 <li><strong>Bán tải &amp; SUV gia đình:</strong> Ford Ranger, Everest, Toyota Hilux, Fortuner, Triton, SantaFe, Sorento, Carnival</li>
                 <li><strong>Xe khách 16–45 chỗ:</strong> Ford Transit, Hyundai Solati, County, Universe</li>
@@ -858,6 +845,25 @@
     </div>
   </main>
 
+  <!-- ================= DYNAMIC STICKY QUICK CONTACT (AUTO-SWITCHES PER DIVISION) ================= -->
+  <div class="floating-contact" id="floatingContact" aria-label="Kênh liên hệ nhanh theo mục đang xem">
+    <div class="container floating-contact-inner">
+      <span class="fc-hint">Liên hệ nhanh phụ trách mảng đang xem:</span>
+      <div class="fc-actions">
+        <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="fab-btn fab-zalo" id="fabZaloLink">
+          <span class="fab-zalo-icon">Zalo</span>
+          <span class="fab-label" id="fabZaloLabel">Zalo Thuyên</span>
+        </a>
+        <a href="tel:0972219288" class="fab-btn fab-call" id="fabCallLink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span class="fab-label" id="fabCallLabel">Gọi 0972.219.288</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -870,20 +876,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ================= DYNAMIC FLOATING QUICK CONTACT (AUTO-SWITCHES PER DIVISION) ================= -->
-  <div class="floating-contact" id="floatingContact" aria-label="Kênh liên hệ nhanh theo mục đang xem">
-    <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="fab-btn fab-zalo" id="fabZaloLink">
-      <span class="fab-zalo-icon">Zalo</span>
-      <span class="fab-label" id="fabZaloLabel">Zalo Thuyên</span>
-    </a>
-    <a href="tel:0972219288" class="fab-btn fab-call" id="fabCallLink">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-      </svg>
-      <span class="fab-label" id="fabCallLabel">Gọi 0972.219.288</span>
-    </a>
-  </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
