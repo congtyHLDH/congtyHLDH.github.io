@@ -17,24 +17,24 @@
   --border: #e2e7f0;
   --border-strong: #cdd5e3;
 
-  --accent: #d91e2a;
-  --accent-hover: #b81520;
-  --accent-soft: rgba(217, 30, 42, 0.08);
-  --accent-border: rgba(217, 30, 42, 0.35);
-  --accent-glow: 0 10px 26px rgba(217, 30, 42, 0.22);
+  --accent: #c81924;
+  --accent-hover: #a4121b;
+  --accent-soft: rgba(200, 25, 36, 0.08);
+  --accent-border: rgba(200, 25, 36, 0.35);
+  --accent-glow: 0 8px 20px rgba(0, 0, 0, 0.18);
 
-  --dh-accent: #0c8ce9;
-  --dh-soft: rgba(12, 140, 233, 0.1);
-  --hs-accent: #e07b1f;
-  --hs-accent-hover: #c56812;
-  --hs-soft: rgba(224, 123, 31, 0.11);
-  --hl-accent: #c58b1f;
-  --hl-accent-hover: #a87415;
-  --hl-soft: rgba(197, 139, 31, 0.12);
+  --dh-accent: #0369a1;
+  --dh-soft: rgba(3, 105, 161, 0.1);
+  --hs-accent: #b45309;
+  --hs-accent-hover: #92400e;
+  --hs-soft: rgba(180, 83, 9, 0.09);
+  --hl-accent: #855806;
+  --hl-accent-hover: #6b4604;
+  --hl-soft: rgba(133, 88, 6, 0.1);
 
   --header-bg: rgba(255, 255, 255, 0.95);
-  --card-shadow: 0 6px 24px rgba(14, 30, 54, 0.05);
-  --card-shadow-hover: 0 14px 36px rgba(14, 30, 54, 0.1);
+  --card-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.12);
   --hero-scrim: linear-gradient(95deg, rgba(8, 14, 26, 0.92) 0%, rgba(10, 18, 34, 0.76) 48%, rgba(10, 18, 34, 0.32) 100%);
   --zalo-blue: #0068ff;
   --success: #15803d;
@@ -63,7 +63,7 @@
   --accent-hover: #38bdf8;
   --accent-soft: rgba(14, 165, 233, 0.14);
   --accent-border: rgba(56, 189, 248, 0.65);
-  --accent-glow: 0 0 24px rgba(14, 165, 233, 0.35);
+  --accent-glow: 0 10px 24px rgba(0, 0, 0, 0.45);
 
   --dh-accent: #38bdf8;
   --dh-soft: rgba(56, 189, 248, 0.14);
@@ -76,7 +76,7 @@
 
   --header-bg: rgba(7, 9, 14, 0.94);
   --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-  --card-shadow-hover: 0 12px 34px rgba(14, 165, 233, 0.18);
+  --card-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.52);
   --hero-scrim: linear-gradient(95deg, rgba(5, 8, 15, 0.95) 0%, rgba(7, 11, 20, 0.8) 50%, rgba(7, 11, 20, 0.36) 100%);
   --success: #4ade80;
   --success-soft: rgba(74, 222, 128, 0.14);
@@ -111,7 +111,7 @@ a { color: inherit; text-decoration: none; }
 button, input, select { font-family: inherit; }
 
 h1, h2, h3, h4 {
-  font-family: "Montserrat", "Be Vietnam Pro", sans-serif;
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   margin: 0;
   line-height: 1.22;
   letter-spacing: -0.02em;
@@ -189,14 +189,14 @@ h1, h2, h3, h4 {
 }
 
 .brand-sub {
-  font-size: 0.62rem;
+  font-size: 0.70rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
 }
 
 .brand-name {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 800;
   font-size: 0.96rem;
   letter-spacing: 0.02em;
@@ -443,7 +443,6 @@ h1, h2, h3, h4 {
 .division-contact-box {
   background: var(--surface-elevated);
   border: 1px solid var(--border-strong);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius-md);
   padding: 14px 16px;
   display: flex;
@@ -452,9 +451,13 @@ h1, h2, h3, h4 {
   min-width: 290px;
 }
 
-.dh-contact-box { border-left-color: var(--dh-accent); }
-.hs-contact-box { border-left-color: var(--hs-accent); }
-.hl-contact-box { border-left-color: var(--hl-accent); }
+.dh-contact-box { border-color: rgba(3, 105, 161, 0.45); }
+.hs-contact-box { border-color: rgba(180, 83, 9, 0.45); }
+.hl-contact-box { border-color: rgba(133, 88, 6, 0.45); }
+
+[data-theme="dark"] .dh-contact-box { border-color: rgba(56, 189, 248, 0.48); }
+[data-theme="dark"] .hs-contact-box { border-color: rgba(245, 158, 11, 0.48); }
+[data-theme="dark"] .hl-contact-box { border-color: rgba(234, 179, 8, 0.48); }
 
 .dcb-label {
   font-size: 0.72rem;
@@ -465,7 +468,7 @@ h1, h2, h3, h4 {
 }
 
 .dcb-name {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-size: 0.96rem;
   font-weight: 800;
   color: var(--text);
@@ -538,16 +541,18 @@ h1, h2, h3, h4 {
 .btn-hs-primary {
   background: var(--hs-accent);
   color: #ffffff;
-  box-shadow: 0 8px 22px rgba(224, 123, 31, 0.28);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 .btn-hs-primary:hover { background: var(--hs-accent-hover); transform: translateY(-1px); }
 
 .btn-hl-primary {
   background: var(--hl-accent);
-  color: #0e1e36;
-  box-shadow: 0 8px 22px rgba(197, 139, 31, 0.28);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
+
+[data-theme="dark"] .btn-hl-primary { color: #0e1e36; }
 
 .btn-hl-primary:hover { background: var(--hl-accent-hover); transform: translateY(-1px); }
 
@@ -588,7 +593,7 @@ h1, h2, h3, h4 {
   background: #ffffff;
   color: var(--zalo-blue);
   font-weight: 800;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
 }
 
 .btn-lg { padding: 13px 24px; font-size: 0.96rem; }
@@ -601,6 +606,7 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   overflow: hidden;
+  background-color: #0b111e;
   border-bottom: 2px solid var(--accent);
 }
 
@@ -637,7 +643,7 @@ h1, h2, h3, h4 {
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+  outline: 3px solid rgba(255, 255, 255, 0.24);
   flex-shrink: 0;
 }
 
@@ -712,9 +718,9 @@ h1, h2, h3, h4 {
 }
 
 .sub-tag {
-  font-size: 0.67rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -723,7 +729,7 @@ h1, h2, h3, h4 {
 .sub-card-hl .sub-tag { color: #facc15; }
 
 .sub-card-info strong {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-size: 0.88rem;
   font-weight: 800;
   white-space: nowrap;
@@ -818,7 +824,6 @@ div[id] {
 .dir-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
   border-radius: var(--radius-lg);
   padding: 22px;
   display: flex;
@@ -827,18 +832,22 @@ div[id] {
   box-shadow: var(--card-shadow);
 }
 
-.dir-dh { border-top-color: var(--dh-accent); }
-.dir-hs { border-top-color: var(--hs-accent); }
-.dir-hl { border-top-color: var(--hl-accent); }
+.dir-dh { border-color: rgba(3, 105, 161, 0.35); }
+.dir-hs { border-color: rgba(180, 83, 9, 0.35); }
+.dir-hl { border-color: rgba(133, 88, 6, 0.35); }
+
+[data-theme="dark"] .dir-dh { border-color: rgba(56, 189, 248, 0.38); }
+[data-theme="dark"] .dir-hs { border-color: rgba(245, 158, 11, 0.38); }
+[data-theme="dark"] .dir-hl { border-color: rgba(234, 179, 8, 0.38); }
 
 .dir-head { display: flex; align-items: center; gap: 12px; }
 
 .dir-badge {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--dh-accent);
   margin-bottom: 2px;
 }
@@ -862,7 +871,7 @@ div[id] {
 }
 
 .dir-phone {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 800;
   color: var(--accent);
 }
@@ -964,7 +973,11 @@ div[id] {
   margin-bottom: 10px;
 }
 
-.b2b-top-logos .section-eyebrow { margin-bottom: 0; }
+.b2b-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
 
 /* ================= FEATURED SERVICES & PROCESS (ĐỨC HIẾU) ================= */
 .featured-grid {
@@ -1127,7 +1140,7 @@ div[id] {
 
 .step-mini-num {
   display: inline-block;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 900;
   font-size: 0.78rem;
   color: var(--accent);
@@ -1150,33 +1163,28 @@ div[id] {
   border-radius: var(--radius-md);
   padding: 20px;
   position: relative;
-  overflow: hidden;
   transition: border-color var(--transition), transform var(--transition);
-}
-
-.trust-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 3px;
-  background: var(--accent);
 }
 
 .trust-card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
 
-.trust-icon {
-  width: 42px; height: 42px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
+.trust-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
-.trust-icon svg { width: 22px; height: 22px; }
-.trust-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 7px; }
+.trust-icon {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trust-icon svg { width: 20px; height: 20px; }
+.trust-card h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 0; }
 .trust-card p { margin: 0; font-size: 0.87rem; color: var(--text-muted); }
 
 /* ================= PRICE CALCULATOR ================= */
@@ -1201,7 +1209,7 @@ div[id] {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 800;
   font-size: 0.96rem;
   margin-bottom: 14px;
@@ -1259,8 +1267,8 @@ div[id] {
 
 .car-btn:hover { border-color: var(--accent-border); }
 .car-btn.active { border-color: var(--accent); background: var(--accent); color: #ffffff; box-shadow: var(--accent-glow); }
-.car-name { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 0.92rem; }
-.car-hint { font-size: 0.7rem; color: var(--text-muted); line-height: 1.25; }
+.car-name { font-family: "Be Vietnam Pro", sans-serif; font-weight: 800; font-size: 0.92rem; }
+.car-hint { font-size: 0.72rem; color: var(--text-muted); line-height: 1.25; }
 .car-btn.active .car-hint { color: rgba(255, 255, 255, 0.9); }
 
 .calc-result-card {
@@ -1298,7 +1306,7 @@ div[id] {
 .result-caption { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
 
 .result-price {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-size: clamp(1.9rem, 3.6vw, 2.45rem);
   font-weight: 900;
   color: var(--accent);
@@ -1346,14 +1354,14 @@ div[id] {
 
 .service-card:hover { border-color: var(--accent-border); transform: translateY(-2px); box-shadow: var(--card-shadow); }
 .service-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-.service-cat-badge { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.service-cat-badge { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
 .service-card h3 { font-size: 1.06rem; font-weight: 800; margin-bottom: 8px; }
 .service-card p { margin: 0 0 14px; font-size: 0.87rem; color: var(--text-muted); }
 
 .price-tiers { margin-top: auto; border-top: 1px dashed var(--border-strong); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
 .tier-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; }
 .tier-row span { color: var(--text-muted); }
-.tier-row strong { color: var(--text); font-family: "Montserrat", sans-serif; font-weight: 800; }
+.tier-row strong { color: var(--text); font-family: "Be Vietnam Pro", sans-serif; font-weight: 800; }
 .tier-row strong.accent-price { color: var(--accent); }
 
 .products-banner { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; margin-bottom: 26px; }
@@ -1389,10 +1397,10 @@ div[id] {
 }
 
 .product-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.prod-cat { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.prod-cat { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
 
 .stock-badge {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 999px;
@@ -1406,7 +1414,7 @@ div[id] {
 .product-card h3 { font-size: 0.98rem; font-weight: 700; }
 .product-card p { margin: 0; font-size: 0.84rem; color: var(--text-muted); flex: 1; }
 .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-.product-price { font-family: "Montserrat", sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--accent); }
+.product-price { font-family: "Be Vietnam Pro", sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--accent); }
 .product-tag-local { font-size: 0.73rem; color: var(--text-muted); font-weight: 600; }
 
 /* ================= PHỤ TÙNG Ô TÔ HOÀNG SƠN ================= */
@@ -1436,14 +1444,15 @@ div[id] {
 
 .hs-info-panel {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--hs-accent);
+  border: 1px solid rgba(180, 83, 9, 0.35);
   border-radius: var(--radius-md);
   padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
+
+[data-theme="dark"] .hs-info-panel { border-color: rgba(245, 158, 11, 0.38); }
 
 .hs-info-panel h3 { font-size: 1.08rem; margin-bottom: 8px; }
 .hs-info-panel p { margin: 0 0 14px; font-size: 0.88rem; color: var(--text-muted); }
@@ -1536,7 +1545,7 @@ div[id] {
 .part-title { font-size: 0.97rem; font-weight: 700; line-height: 1.3; }
 .part-compat { margin: 0; font-size: 0.8rem; color: var(--text-muted); flex: 1; }
 .part-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
-.part-price { font-family: "Montserrat", sans-serif; font-size: 1.03rem; font-weight: 800; color: var(--hs-accent); }
+.part-price { font-family: "Be Vietnam Pro", sans-serif; font-size: 1.03rem; font-weight: 800; color: var(--hs-accent); }
 
 .part-ask-btn {
   padding: 6px 11px;
@@ -1579,7 +1588,6 @@ div[id] {
 .hl-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--hl-accent);
   border-radius: var(--radius-md);
   padding: 20px;
   display: flex;
@@ -1595,7 +1603,7 @@ div[id] {
   border-radius: 6px;
   background: var(--hl-soft);
   color: var(--hl-accent);
-  font-family: "Montserrat", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   font-weight: 900;
   font-size: 0.78rem;
 }
@@ -1645,7 +1653,7 @@ div[id] {
 .site-footer { padding: 26px 0; border-top: 1px solid var(--border); background: var(--bg); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; color: var(--text-muted); }
 .footer-brand { display: flex; flex-direction: column; gap: 3px; }
-.footer-brand strong { color: var(--text); font-family: "Montserrat", sans-serif; }
+.footer-brand strong { color: var(--text); font-family: "Be Vietnam Pro", sans-serif; }
 
 .floating-contact { position: fixed; right: 18px; bottom: 20px; z-index: 90; display: flex; flex-direction: column; gap: 10px; }
 
@@ -1728,7 +1736,7 @@ div[id] {
   .brand-btn { min-width: 0; flex: 1; flex-shrink: 1; gap: 8px; }
   .logo-plate-header { width: 42px; height: 30px; padding: 3px 4px; }
   .brand-text { min-width: 0; }
-  .brand-sub { font-size: 0.52rem; letter-spacing: 0.08em; }
+  .brand-sub { font-size: 0.69rem; letter-spacing: 0.04em; }
   .brand-name { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .header-actions { gap: 6px; flex-shrink: 0; }
@@ -1739,7 +1747,7 @@ div[id] {
   .hero-img { object-position: 62% center; }
   .hero-overlay { background: linear-gradient(180deg, rgba(8, 12, 22, 0.45) 0%, rgba(8, 12, 22, 0.84) 44%, rgba(8, 12, 22, 0.96) 100%); }
   .hero-content { padding: 24px 14px 28px; }
-  .hero-badge { font-size: 0.64rem; padding: 5px 10px; border-radius: 8px; margin-bottom: 10px; }
+  .hero-badge { font-size: 0.72rem; padding: 5px 10px; border-radius: 8px; margin-bottom: 10px; }
   .hero-title { font-size: 1.95rem; }
   .hero-desc { font-size: 0.88rem; margin: 10px 0 16px; }
   .hero-cta-group { flex-direction: column; margin-bottom: 18px; }
