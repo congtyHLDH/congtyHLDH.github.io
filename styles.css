@@ -42,7 +42,7 @@
   --header-bg: rgba(255, 255, 255, 0.94);
   --card-shadow: 0 6px 22px rgba(0, 0, 0, 0.055);
   --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.11);
-  --hero-bg: radial-gradient(ellipse 68% 90% at 74% 58%, #e1e6ec 0%, #eff2f6 44%, #f7f9fc 74%, #ffffff 100%);
+  --hero-bg: linear-gradient(180deg, #f2f5f7 0%, #f3f6fa 52%, #f4f5fa 86%, #eef1f5 100%);
   --zalo-blue: #005ce6;
   --success: #15803d;
   --success-soft: rgba(21, 128, 61, 0.1);
@@ -89,7 +89,7 @@
   --header-bg: rgba(6, 17, 32, 0.94);
   --card-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
   --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.56);
-  --hero-bg: radial-gradient(ellipse 72% 92% at 74% 58%, #0e2036 0%, #071524 46%, #050f1d 100%);
+  --hero-bg: linear-gradient(180deg, #041427 0%, #04182b 22%, #082033 40%, #102337 54%, #253848 70%, #233443 80%, #182738 92%, #0e1e2d 100%);
   --success: #4ade80;
   --success-soft: rgba(74, 222, 128, 0.14);
   --warning: #fbbf24;
@@ -502,21 +502,23 @@ p {
 .hero {
   background: var(--hero-bg);
   border-bottom: 1px solid var(--border);
-  padding: clamp(22px, 3.6vh, 42px) 0;
+  padding: 12px 0;
   overflow: hidden;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  align-items: center;
-  gap: clamp(18px, 3vw, 40px);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: stretch;
+  gap: clamp(14px, 2.5vw, 32px);
 }
 
 .hero-copy-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
+  padding: clamp(20px, 3.6vh, 44px) 0;
   min-width: 0;
 }
 
@@ -598,7 +600,7 @@ p {
 
 .hero-fleet-col {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-end;
   min-width: 0;
 }
@@ -617,21 +619,15 @@ p {
   width: 100%;
   height: auto;
   object-fit: contain;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, #000 10%, #000 92%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, #000 10%, #000 92%, transparent 100%),
-    linear-gradient(180deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 12%, #000 28%, #000 94%, transparent 100%);
 }
 
 /* ================= REVEALABLE 3-COMPANY HUB ================= */
 .subsidiary-reveal {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 36px 0 42px;
+  padding: 28px 0 36px;
   animation: viewFadeIn 0.26s ease-out;
 }
 
@@ -645,14 +641,26 @@ p {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 22px;
 }
 
 .subsidiary-hub {
+  margin-top: 20px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   width: 100%;
+}
+
+.subsidiary-hub[hidden] {
+  display: none !important;
+}
+
+.sub-toggle-btn svg {
+  transition: transform var(--transition);
+}
+
+.sub-toggle-btn.is-collapsed svg {
+  transform: rotate(180deg);
 }
 
 .sub-card {
@@ -1895,12 +1903,12 @@ div[id] {
 }
 
 @media (max-width: 760px) {
-  .hero { padding: 14px 0 6px; }
+  .hero { padding: 14px 0 12px; }
   [data-theme="light"] .hero {
-    background: radial-gradient(ellipse 96% 52% at 50% 80%, #dfe5ec 0%, #eef2f6 52%, #ffffff 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #f3f6fa 45%, #edf1f6 76%, #e7ecf2 100%);
   }
   [data-theme="dark"] .hero {
-    background: radial-gradient(ellipse 96% 52% at 50% 80%, #0e2137 0%, #071524 55%, #050f1d 100%);
+    background: linear-gradient(180deg, #041427 0%, #05162a 44%, #102337 64%, #223545 82%, #112132 100%);
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1910,6 +1918,7 @@ div[id] {
 
   .hero-copy-col {
     align-items: center;
+    padding: 0;
   }
 
   .hero-logo-img {

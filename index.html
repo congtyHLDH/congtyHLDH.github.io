@@ -82,17 +82,17 @@
           <div class="hero-fleet-col">
             <picture class="hero-fleet-picture hero-fleet-light">
               <source media="(max-width: 760px)" srcset="./assets/hero-fleet-mobile-light.jpg" />
-              <img src="./assets/hero-fleet-light.jpg" alt="Đội hình xe phục vụ tại Hoàng Long Đức Hiếu: bán tải, xe tải, sedan và mini SUV" class="hero-fleet-img" width="1140" height="795" fetchpriority="high" decoding="sync" />
+              <img src="./assets/hero-fleet-light.jpg" alt="Đội hình xe phục vụ tại Hoàng Long Đức Hiếu: bán tải, xe tải, sedan và mini SUV" class="hero-fleet-img" width="1180" height="997" fetchpriority="high" decoding="sync" />
             </picture>
             <picture class="hero-fleet-picture hero-fleet-dark">
               <source media="(max-width: 760px)" srcset="./assets/hero-fleet-mobile-dark.jpg" />
-              <img src="./assets/hero-fleet-dark.jpg" alt="Đội hình xe phục vụ tại Hoàng Long Đức Hiếu: bán tải, xe tải, sedan và mini SUV" class="hero-fleet-img" width="1140" height="795" fetchpriority="high" decoding="sync" />
+              <img src="./assets/hero-fleet-dark.jpg" alt="Đội hình xe phục vụ tại Hoàng Long Đức Hiếu: bán tải, xe tải, sedan và mini SUV" class="hero-fleet-img" width="1180" height="997" fetchpriority="high" decoding="sync" />
             </picture>
           </div>
         </div>
       </section>
 
-      <!-- 3 Công ty con (chỉ hiện sau khi bấm nút XEM DỊCH VỤ) -->
+      <!-- 3 Công ty con (hiện khi bấm XEM DỊCH VỤ, có thể Thu gọn / Mở rộng) -->
       <section class="section subsidiary-reveal" id="chon-cong-ty" hidden aria-live="polite">
         <div class="container">
           <div class="subsidiary-reveal-head">
@@ -100,10 +100,13 @@
               <h2 class="section-title">Chọn đơn vị trực thuộc Hoàng Long Đức Hiếu</h2>
               <p class="section-desc">Chạm trực tiếp vào công ty con bạn cần để mở bảng giá dịch vụ, kho phụ tùng hoặc xưởng bơm kim.</p>
             </div>
-            <button type="button" class="btn-outline btn-sm" id="closeSubsidiaryRevealBtn">Thu gọn</button>
+            <button type="button" class="btn-outline btn-sm sub-toggle-btn" id="closeSubsidiaryRevealBtn" aria-expanded="true" aria-controls="subsidiaryHub">
+              <span id="subsidiaryToggleLabel">Thu gọn</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+            </button>
           </div>
 
-          <div class="subsidiary-hub" aria-label="Chọn công ty con">
+          <div class="subsidiary-hub" id="subsidiaryHub" aria-label="Chọn công ty con">
             <button type="button" class="sub-card sub-card-dh" data-switch-view="duc-hieu">
               <div class="logo-plate logo-plate-sm">
                 <img src="./assets/logos/duchieu-auto.png" alt="Logo AUTO Đức Hiếu" width="256" height="154" />
@@ -224,7 +227,7 @@
                 <a href="https://zalo.me/0983678282" target="_blank" rel="noopener" class="btn-zalo">Zalo Đức Hữu</a>
               </div>
               <a href="https://maps.app.goo.gl/p9tZyxqN9vywQsySA" target="_blank" rel="noopener" class="btn-maps">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>Chỉ đường Google Maps · AUTO Đức Hiếu</span>
               </a>
             </div>
@@ -251,7 +254,7 @@
                 <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="btn-zalo">Zalo Thuyên</a>
               </div>
               <a href="https://maps.app.goo.gl/rYFxwTaEt34G2ABd7" target="_blank" rel="noopener" class="btn-maps">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>Chỉ đường Google Maps · Hoàng Sơn</span>
               </a>
             </div>
@@ -278,7 +281,7 @@
                 <a href="https://zalo.me/0398533566" target="_blank" rel="noopener" class="btn-zalo">Zalo Hoàng Long</a>
               </div>
               <a href="https://maps.app.goo.gl/Vd3aeLxmry7uqzsH6" target="_blank" rel="noopener" class="btn-maps">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>Chỉ đường Google Maps · Hoàng Long</span>
               </a>
             </div>
@@ -297,7 +300,10 @@
               </div>
             </div>
             <div class="b2b-wide-right">
-              <a href="tel:0972219288" class="btn-primary">Gọi hotline đối tác: 0972.219.288</a>
+              <a href="tel:0972219288" class="btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>Hotline đối tác: 0972.219.288</span>
+              </a>
               <a href="https://zalo.me/0972219288" target="_blank" rel="noopener" class="btn-zalo">Kết nối Zalo hợp tác</a>
             </div>
           </div>
@@ -343,8 +349,14 @@
                   <span class="zalo-badge-txt">Zalo</span>
                   <span>Chat Đức Hữu</span>
                 </a>
-                <a href="tel:0983678282" class="btn-primary btn-sm">Gọi 0983.678.282</a>
-                <a href="https://maps.app.goo.gl/p9tZyxqN9vywQsySA" target="_blank" rel="noopener" class="btn-outline btn-sm">Chỉ đường Maps</a>
+                <a href="tel:0983678282" class="btn-primary btn-sm">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>0983.678.282</span>
+                </a>
+                <a href="https://maps.app.goo.gl/p9tZyxqN9vywQsySA" target="_blank" rel="noopener" class="btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Chỉ đường Maps</span>
+                </a>
               </div>
             </div>
           </div>
@@ -568,7 +580,8 @@
                   <span>Nhắn Zalo Đức Hữu (0983.678.282)</span>
                 </a>
                 <a href="tel:0983678282" class="btn-outline btn-full">
-                  Gọi Hotline Đức Hữu: 0983.678.282
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>Hotline Đức Hữu: 0983.678.282</span>
                 </a>
               </div>
             </div>
@@ -659,8 +672,14 @@
                   <span class="zalo-badge-txt">Zalo</span>
                   <span>Chat Nguyễn Thị Thuyên</span>
                 </a>
-                <a href="tel:0972219288" class="btn-hs-primary btn-sm">Gọi 0972.219.288</a>
-                <a href="https://maps.app.goo.gl/rYFxwTaEt34G2ABd7" target="_blank" rel="noopener" class="btn-outline btn-sm">Chỉ đường Maps</a>
+                <a href="tel:0972219288" class="btn-hs-primary btn-sm">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>0972.219.288</span>
+                </a>
+                <a href="https://maps.app.goo.gl/rYFxwTaEt34G2ABd7" target="_blank" rel="noopener" class="btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Chỉ đường Maps</span>
+                </a>
               </div>
             </div>
           </div>
@@ -746,8 +765,14 @@
                   <span class="zalo-badge-txt">Zalo</span>
                   <span>Chat Zalo 0398.533.566</span>
                 </a>
-                <a href="tel:0398533566" class="btn-hl-primary btn-sm">Gọi 0398.533.566</a>
-                <a href="https://maps.app.goo.gl/Vd3aeLxmry7uqzsH6" target="_blank" rel="noopener" class="btn-outline btn-sm">Chỉ đường Maps</a>
+                <a href="tel:0398533566" class="btn-hl-primary btn-sm">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>0398.533.566</span>
+                </a>
+                <a href="https://maps.app.goo.gl/Vd3aeLxmry7uqzsH6" target="_blank" rel="noopener" class="btn-outline btn-sm">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Chỉ đường Maps</span>
+                </a>
               </div>
             </div>
           </div>
@@ -858,7 +883,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
-          <span class="fab-label" id="fabCallLabel">Gọi 0972.219.288</span>
+          <span class="fab-label" id="fabCallLabel">0972.219.288</span>
         </a>
       </div>
     </div>

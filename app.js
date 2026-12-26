@@ -56,13 +56,23 @@
   // ================= INSTANT VIEW SWITCHER & HERO SERVICES REVEAL =================
   const heroViewServicesBtn = document.getElementById("heroViewServicesBtn");
   const closeSubsidiaryRevealBtn = document.getElementById("closeSubsidiaryRevealBtn");
+  const subsidiaryToggleLabel = document.getElementById("subsidiaryToggleLabel");
   const subsidiaryRevealSection = document.getElementById("chon-cong-ty");
+  const subsidiaryHub = document.getElementById("subsidiaryHub");
 
   function setSubsidiaryReveal(open, shouldScroll = false) {
     if (!subsidiaryRevealSection) return;
-    subsidiaryRevealSection.hidden = !open;
+    subsidiaryRevealSection.hidden = false;
+    if (subsidiaryHub) subsidiaryHub.hidden = !open;
     if (heroViewServicesBtn) {
       heroViewServicesBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (closeSubsidiaryRevealBtn) {
+      closeSubsidiaryRevealBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      closeSubsidiaryRevealBtn.classList.toggle("is-collapsed", !open);
+    }
+    if (subsidiaryToggleLabel) {
+      subsidiaryToggleLabel.textContent = open ? "Thu gọn" : "Mở rộng";
     }
     if (open && shouldScroll) {
       requestAnimationFrame(() => {
@@ -72,17 +82,12 @@
   }
 
   heroViewServicesBtn?.addEventListener("click", () => {
-    const isCurrentlyHidden = subsidiaryRevealSection?.hidden;
-    if (isCurrentlyHidden) {
-      setSubsidiaryReveal(true, true);
-    } else {
-      subsidiaryRevealSection?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    setSubsidiaryReveal(true, true);
   });
 
   closeSubsidiaryRevealBtn?.addEventListener("click", () => {
-    setSubsidiaryReveal(false, false);
-    heroViewServicesBtn?.focus();
+    const isCurrentlyOpen = !subsidiaryHub?.hidden;
+    setSubsidiaryReveal(!isCurrentlyOpen, false);
   });
 
   function updateFloatingContact(viewKey) {
@@ -470,7 +475,10 @@
       <p><strong>Nguyên nhân phổ biến:</strong> ${escapeHTML(info.cause)}</p>
       <p><strong>Xử lý tại Hoàng Long:</strong> ${escapeHTML(info.action)}</p>
       <div class="contact-btn-row">
-        <a href="tel:0398533566" class="btn-hl-primary">Gọi Hoàng Long: 0398.533.566</a>
+        <a href="tel:0398533566" class="btn-hl-primary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Hoàng Long: 0398.533.566</span>
+        </a>
         <a href="https://zalo.me/0398533566" target="_blank" rel="noopener" class="btn-zalo">Zalo 0398.533.566</a>
       </div>`;
   }
