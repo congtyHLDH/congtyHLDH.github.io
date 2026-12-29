@@ -561,9 +561,9 @@
       {
         badge: "Đơn vị",
         title: "AUTO Đức Hiếu — Chăm sóc xe hơi",
-        sub: "Rửa xe, dán film cách nhiệt / PPF, đánh bóng, phủ Ceramic · Hà Tu, Quảng Ninh · Zalo Đức Hữu 0983.678.282",
+        sub: "Rửa xe, dán film cách nhiệt / PPF, đánh bóng, phủ Ceramic · 751 QL18, Hà Tu, Quảng Ninh · Zalo Đức Hữu 0983.678.282",
         meta: "Mở mục",
-        keywords: "cham soc xe rua xe film ppf ceramic danh bong duc hieu duc huu 0983678282 ha tu google maps",
+        keywords: "cham soc xe rua xe film ppf ceramic danh bong duc hieu duc huu 0983678282 751 ql18 ha tu google maps",
         action: () => switchView("duc-hieu"),
       },
       {
