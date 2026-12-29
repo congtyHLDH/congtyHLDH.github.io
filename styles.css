@@ -224,6 +224,12 @@ p {
   border-color: var(--gold);
 }
 
+.global-search-box input::-webkit-search-cancel-button,
+.global-search-box input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .global-search-clear {
   position: absolute;
   right: 8px;
@@ -716,9 +722,8 @@ p {
 .sub-card-info small {
   font-size: 0.77rem;
   color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.35;
+  white-space: normal;
 }
 
 .sub-arrow {
